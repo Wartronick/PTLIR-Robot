@@ -46,7 +46,7 @@ Given the limitations of conventional inspection approaches—which often involv
 <p align="center">
   <img src="docs/images/cad-main-frame.jpg" alt="PTLIR CAD Main Frame" width="31%" />
   <img src="docs/images/cad-exploded.jpg" alt="PTLIR Exploded CAD View" width="31%" />
-  <img src="docs/images/cad-dimensions.jpg" alt="PTLIR Main Dimensions" width="31%" />
+  <img src="docs/images/cad-assembly.jpg" alt="PTLIR Full CAD Assembly" width="31%" />
 </p>
 
 ---

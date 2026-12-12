@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this dissertation, firmware, or hardware design in your research, please cite it as below."
+title: "Robotic Prototype for Navigation on Power Transmission Lines: Design and Experimental Validation"
+type: thesis
+authors:
+  - family-names: "Domingues"
+    given-names: "Alexandre"
+institution:
+  name: "Universidade Tecnológica Federal do Paraná (UTFPR) — CPGEI"
+  city: "Curitiba"
+  country: "BR"
+year: 2025
+month: 1
+repository-code: "https://github.com/Wartronick/PTLIR-Robot"
+license: MIT
+keywords:
+  - power-transmission-line-inspection
+  - mobile-robotics
+  - obstacle-traversal
+  - suspended-robotics
+  - arduino
+  - solidworks
+  - 3d-printing

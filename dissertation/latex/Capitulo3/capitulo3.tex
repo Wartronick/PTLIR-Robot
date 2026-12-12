@@ -1,0 +1,924 @@
+%%%% CAPÍTULO 3 - MATERIAL E MÉTODOS (PODE SER OUTRO TÍTULO DE ACORDO COM O TRABALHO REALIZADO)
+%%
+%% Deve apresentar o modelo utilizado, a modelagem
+%% empregada, as simplificações necessárias, a
+%% metodologia e a descrição do método de cálculo 
+%% utilizado no desenvolvimento da pesquisa para que
+%% a mesma possa ser reconstituída. Deve ainda 
+%% apresentar resultados de amostras e comentários.
+%% Deve apresentar a descrição da montagem 
+%% experimental, metodologia para a obtenção de 
+%% resultados, análise de erros, amostra de resultados
+%% obtidos e comentários. Atenção: Esta parte pode ser
+%% subdividida em mais capítulos de acordo com a 
+%% especificidade do assunto.
+
+%% Título e rótulo de capítulo (rótulos não devem conter caracteres especiais, acentuados ou cedilha)
+\chapter{Metodologia e Desenvolvimento}
+
+Este capítulo detalha a metodologia empregada no desenvolvimento do robô PTLIR - \textit{Power Transmission Lines Inspection Robot}, destinado à inspeção de linhas de transmissão. A abordagem abrange todas as etapas, desde a concepção inicial do projeto até a implementação dos sistemas de locomoção e controle. O objetivo principal é fornecer uma solução eficiente para a inspeção das linhas, com ênfase na movimentação e na superação de obstáculos. 
+
+\section{Introdução}
+
+Visando a criação de soluções mais seguras e eficientes para a inspeção de linhas de transmissão de energia elétrica, este trabalho propõe o desenvolvimento de um robô capaz de se locomover ao longo dos cabos condutores, realizando a transposição de componentes da linha de transmissão como isoladores, espaçadores e amortecedores de vibração. Embora simulações computacionais tenham sido utilizadas durante a fase inicial do projeto para avaliar o desempenho da locomoção, evoluiu-se para a construção de um protótipo físico como abordagem principal. Essa escolha permitiu uma validação mais realista do comportamento dinâmico do robô, especialmente em relação à estabilidade estrutural, ao controle dos motores e à interação com obstáculos, aspectos que nem sempre são representados com fidelidade em ambientes simulados.
+
+O robô desenvolvido, denominado \textbf{PTLIR — \textit{Power Transmission Lines Inspection Robot}}, tem como foco exclusivo a movimentação, não incluindo sensores para coleta de dados ambientais ou estruturais. Seu controle é realizado manualmente via ROS (\textit{Robot Operating System}), possibilitando o gerenciamento remoto de sua locomoção por um operador. Com essa abordagem, o desenvolvimento foi direcionado à otimização do sistema mecânico e de tração, com ênfase na confiabilidade e na precisão do controle dos motores.
+
+Como detalhado na Figura \ref{fig:diagramas}, o fluxo metodológico do projeto foi sistematizado em dois diagramas de blocos complementares. O primeiro (à esquerda) estrutura o processo de planejamento, partindo da análise crítica do estado da arte até a definição de requisitos operacionais e restrições de projeto. O segundo (à direita) detalha a fase de desenvolvimento técnico, como a modelagem do protótio a ser desenvilvido, a seleção de componentes e as simulações em ambiente computacional.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Diagrama em blocos Robo 1.jpg}
+        \caption{Diagrama de planejamento}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Diagrama em blocos Robo 2.jpg}
+        \caption{Diagrama de dedsenvolvimento}
+    \end{minipage}
+    \caption{Diagramas em blocos etapas iniciais. Fonte - Autor}
+    \label{fig:diagramas}
+\end{figure}
+
+A partir desta fase inicial concluida, iniciou-se o processo construtivo do robô, envolvendo desde a adaptação de componentes de fácil acesso no mercado, até a fabricação de peças específicas por meio de manufatura aditiva. Essa etapa também englobou a aquisição de materiais, ajustes necessários e a montagem final do protótipo. Todo o fluxo de construção pode ser visualizado no diagrama apresentado na Figura~\ref{diagrama montagem}.
+
+\vspace{1cm} 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1
+    \textwidth]{Imagens/Diagrama em blocos Montagem Robo.jpg}
+    \caption{Etapas de montagem PTLIR. Fonte - Autor}.
+    \label{diagrama montagem}
+\end{figure}
+
+A construção do protótipo foi concluída com a integração de todos os componentes mecânicos e eletrônicos. Embora não tenha sido projetado para operação em campo, o protótipo tem como objetivo validar a topologia proposta e demonstrar, de maneira prática, a viabilidade de uma solução simplificada e eficaz para a transposição de obstáculos em linhas de transmissão. O foco do desenvolvimento foi criar um sistema de locomoção capaz de desviar de barreiras por meio de uma estratégia diferente, abrindo novas possibilidades para o deslocamento em estruturas aéreas.
+
+O projeto foi desenvolvido em um ambiente de modelagem tridimensional (3D), e várias peças foram produzidas por manufatura aditiva — processo de fabricação no qual objetos são criados camada por camada a partir de um modelo digital, geralmente utilizando impressoras 3D. Essa abordagem visou otimizar o tempo e reduzir os custos de produção. O sistema de movimentação é composto por motores de corrente contínua com redução e motores de passo de diferentes modelos, proporcionando controle preciso e torque adequado para os testes de deslocamento.
+
+Nos tópicos seguintes, serão descritas as principais etapas do desenvolvimento, desde o projeto mecânico até a integração do controle via ROS, incluindo os testes computacionais e experimentais realizados, além dos desafios enfrentados e das soluções adotadas ao longo do processo.
+
+
+
+\section{Projeto Mecânico}
+A estrutura do robô foi concebida com base em princípios de simetria, com o objetivo de garantir equilíbrio e estabilidade durante a transposição de obstáculos ao longo das linhas de transmissão. Essa simetria estrutural é essencial para evitar inclinações indesejadas e assegurar uma movimentação controlada, especialmente em ambientes suspensos. Elementos como o comprimento dos parafusos, o posicionamento dos componentes eletrônicos e a organização dos cabos foram cuidadosamente dimensionados e distribuídos de maneira equilibrada entre os lados do robô, contribuindo para a uniformidade do centro de massa e a estabilidade operacional.
+
+O projeto mecânico foi desenvolvido no \textit{SolidWorks}\textsuperscript{\textregistered}, utilizando a versão acadêmica de 2022, o que permitiu a criação de modelos tridimensionais com alto nível de detalhamento e precisão geométrica. A modelagem contemplou aspectos funcionais e de montagem, permitindo prever interferências e validar os encaixes antes da fabricação. As representações tridimensionais geradas foram exportadas em formatos compatíveis com diferentes plataformas, possibilitando tanto a realização de simulações dinâmicas quanto a fabricação aditiva.
+
+Para análise do comportamento do sistema mecânico, foi utilizado o ambiente de simulação \textit{CoppeliaSim}\textsuperscript{\textregistered}, onde foram realizados testes de mobilidade, alcance dos atuadores e verificação da cinemática da estrutura. A prototipagem das peças foi realizada por manufatura aditiva, utilizando impressoras 3D compatíveis com os \textit{softwares} de fatiamento \textit{Cura}\textsuperscript{\textregistered} e \textit{Bambu Studio}\textsuperscript{\textregistered}. Essa interoperabilidade entre ferramentas digitais permitiu um fluxo de trabalho contínuo e eficiente, integrando as etapas de projeto, simulação e fabricação com agilidade e baixo custo.
+
+Além disso, a utilização da impressão 3D como processo de fabricação inicial permitiu validar a geometria, os encaixes e a viabilidade estrutural das peças com rapidez, dispensando etapas demoradas de usinagem ou terceirização, e favorecendo ajustes iterativos no projeto.
+
+\subsection{Estrutura Principal}
+
+A estrutura principal é formada por dois perfis de alumínio extrudado, que funcionam como longarinas do robô, garantindo leveza, rigidez e modularidade na montagem. A escolha desse material permite suportar as forças envolvidas durante a movimentação e na transposição de obstáculos, oferecendo resistência adequada para operar nas  condições das linhas de transmissão. A montagem modular também facilita manutenções e possíveis adaptações no projeto.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1
+    \textwidth]{Imagens/Main Frame 2.JPG}
+    \caption{Estrutura Principal do PTLIR. Fonte: Autor}.
+    \label{Estrutura principal isometrica}
+\end{figure}
+
+O movimento de abertura e fechamento do entre-eixos do robô é viabilizado por um sistema composto por engrenagens e cremalheiras helicoidais, acionado por um único motor centralizado. Esse conjunto mecânico foi projetado com foco em confiabilidade, transmissão de potência e robustez estrutural. A escolha por engrenagens helicoidais se justifica pelas suas propriedades de contato progressivo entre os dentes, o que resulta em maior área de contato, redução significativa de vibrações e ruídos, além de uma durabilidade superior em comparação a engrenagens retas. Os principais componentes utilizados na montagem da estrutura mecânica estão organizados na Tabela~\ref{tab:componentes_movimentacao}.
+
+\begin{table}[htbp]
+\centering
+\caption{Lista de componentes utilizados na estrutura principal}
+\label{tab:componentes_movimentacao}
+\begin{tabular}{|c|l|c|l|}
+\hline
+\textbf{Item} & \textbf{Componente}            & \textbf{Quantidade} & \textbf{Material} \\ \hline
+1  & Main Profile                   & 2                   & ALUMÍNIO           \\ \hline
+2  & Main Plate                     & 2                   & PLA               \\ \hline
+3  & Linear Guide                   & 2                   & AÇO               \\ \hline
+4  & LM8UU                          & 4                   & AÇO              \\ \hline
+5  & Motor Mount                    & 1                   & PLA               \\ \hline
+6  & Nema 23                        & 1                   & -                 \\ \hline
+7  & Idler Gear                     & 1                   & PLA               \\ \hline
+8  & Linear Coupling                & 4                   & ALUMÍNIO          \\ \hline
+9  & Lower Rack                     & 2                   & PLA               \\ \hline
+10 & Upper Rack                     & 2                   & PLA               \\ \hline
+11 & Foot                           & 4                   & PLA               \\ \hline
+12 & Foot Spacer                    & 4                   & PLA               \\ \hline
+13 & Step Motor Drive CS-D508        & 4                   & -                 \\ \hline
+14 & Bearing Rail                   & 2                   & PLA               \\ \hline
+15 & 625 (Rolamento 625)             & 4                   & AÇO               \\ \hline
+16 & Rollers                        & 2                   & TPU               \\ \hline
+\end{tabular}
+\end{table}
+
+
+A geometria helicoidal, ao favorecer a distribuição contínua das forças ao longo do engrenamento, contribui também para uma operação mais suave mesmo sob carga, característica indispensável para aplicações em ambientes suspensos, sujeitos a perturbações externas e variações de carga. Esse sistema de engrenagens acoplado permite a variação controlada do entre-eixos, mecanismo essencial para que o robô possa adaptar sua geometria durante a transposição de obstáculos como espaçadores e suportes estruturais das linhas.
+
+Conforme ilustrado na Figura~\ref{fig:Sentido}, a utilização de cremalheiras helicoidais em conjunto com um único motor promove um movimento simétrico, diminuindo a quantidade de componentes mecânicos.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Imagens/Desenho1.jpg}
+        \caption{Sentido horário.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{Imagens/Desenho2.jpg}
+        \caption{Sentido anti-horário.}
+    \end{subfigure}
+    \caption{Abertura e fechamento do sistema de entre-eixos — Fonte: Autor.}
+    \label{fig:Sentido}
+\end{figure}
+
+\clearpage
+
+A estrutura principal do robô possui dimensões de 500\,mm de comprimento por 200\,mm de largura, sendo relativamente simples e composta pelos componentes mecânicos ilustrados nas Figuras~\ref{fig:Componentes2} e~\ref{fig:Componentes1} , e na tabela~\ref{tab:componentes_movimentacao}.
+
+Os componentes fabricados em PLA e PETG utilizados nesta etapa do projeto mecânico foram produzidos por meio de manufatura aditiva, utilizando uma impressora 3D Ender-3, desenvolvida pela Creality\textsuperscript{\textregistered}. A impressão 3D mostrou-se uma ferramenta extremamente útil no processo de prototipagem, permitindo a produção rápida e de baixo custo de peças funcionais para validação dimensional e geométrica.
+
+O material PLA (ácido polilático) foi escolhido por oferecer boa qualidade de impressão, rigidez e facilidade de processamento, sendo ideal para a criação de protótipos e peças com requisitos moderados de resistência mecânica. Já o material PETG (tereftalato de polietileno glicol), além de apresentar excelente aderência entre camadas e maior resistência ao impacto, confere maior robustez a componentes sujeitos a esforços mais elevados, sendo adequado para peças estruturais do protótipo.
+
+\begin{figure}[htbp] 
+\centering 
+\begin{subfigure}[b]{0.48\textwidth} 
+\includegraphics[width=\textwidth]{Imagens/Componentes2.jpg} \caption{Componentes mecânicos da estrutura principal.} \label{fig:Componentes2} 
+\end{subfigure} 
+\hfill \begin{subfigure}[b]{0.48\textwidth} \includegraphics[width=\textwidth]{Imagens/Componentes1.jpg} \caption{Componentes mecânicos da estrutura principal.} \label{fig:Componentes1} \end{subfigure} \caption{Etapa inicial de montagem — Fonte: Autor.} \label{fig:protótipo} \end{figure}
+
+A montagem desta etapa foi realizada conforme o planejado, sem registros de intercorrências ou necessidade de retrabalho. Para otimizar o processo de fixação, foram utilizados exclusivamente parafusos M4 x 20\,mm, o que contribuiu para a padronização dos elementos mecânicos e eliminou a necessidade de múltiplas ferramentas, tornando a montagem mais prática, ágil e minimizando possíveis erros de instalação.
+
+As peças fabricadas por manufatura aditiva, utilizando materiais como PLA e PETG, apresentaram desempenho mecânico adequado para as exigências desta fase do projeto. As estruturas demonstraram boa resistência tanto à tração quanto à compressão, comportando-se de maneira satisfatória durante as montagens e testes iniciais. Essa robustez confirma a viabilidade do uso desses polímeros em aplicações estruturais leves, especialmente em fases de desenvolvimento e prototipagem.
+
+Adicionalmente, a impressão 3D, além de possibilitar a obtenção de componentes com alta precisão geométrica, desempenhou um papel crucial na validação dos encaixes, do alinhamento e da distribuição de cargas. Esse processo confere uma grande flexibilidade ao projeto, permitindo a reimpressão rápida de peças para ajustes e, no futuro, a substituição por materiais mais resistentes, sem que seja necessário realizar alterações substanciais no modelo tridimensional original, preservando sua topologia estrutural. A Figura \ref{Montagem Estrutura} ilustra a montagem da estrutura principal, destacando a aplicação dessa tecnologia na prática.
+
+\vspace{1cm} 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Imagens/Estrutura montada.jpg}
+    \caption{Montagem da Estrutura Principal. Fonte: Autor.}
+    \label{Montagem Estrutura}
+\end{figure}
+
+
+\subsection{Mecanismo de elevação das roldanas}
+
+O mecanismo de elevação das roldanas é construído com uma estrutura semelhante a um garfo, composta por perfis de alumínio 20×20 mm dispostos paralelamente, que além de sustentarem o conjunto das roldanas de acoplamento, também funcionam como guias lineares para o sistema. A movimentação vertical é realizada por um fuso trapezoidal TR8x8 mm de quatro entradas, acionado por um motor de passo Leadshine CS-M21708 em malha fechada. O motor está montado paralelamente à estrutura e acoplado ao fuso por meio de um acoplamento elástico de alumínio, que absorve pequenos desalinhamentos e garante uma transmissão suave e confiável do torque.
+
+A geometria trapezoidal do fuso proporciona movimentação progressiva e controlada, com alta precisão no deslocamento e excelente capacidade de suportar cargas axiais — requisitos fundamentais para assegurar uma fixação estável das roldanas ao cabo durante o acoplamento e desacoplamento. Por resistir a recuos indesejados mesmo sob variações de carga, esse sistema confere estabilidade e segurança ao conjunto. Além disso, trata-se de uma solução mecânica robusta, de fácil manutenção e plenamente compatível com estruturas modulares, tornando-se ideal para aplicações robóticas em ambientes suspensos.
+
+\vspace{1,5cm} 
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Fork1.JPG}
+        \caption{Vista Frontal}
+        \label{fig:Fork1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Fork2.JPG}
+        \caption{Vista Lateral Esquerda}
+        \label{fig:Fork2}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Fork3.JPG}
+        \caption{Vista Inferior}
+        \label{fig:Fork3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Fork4.JPG}
+        \caption{Vista Isométrica}
+        \label{fig:Fork4}
+    \end{subfigure}
+    \caption{Projeto CAD Sistema de Elevação.Fonte - Autor}
+    \label{fig:sistema_elevação}
+\end{figure}
+
+O robô é composto por dois desses mecanismos independentes de elevação, montados sob as guias lineares da estrutura principal. Cada conjunto atua de forma separada, e essa abordagem confere maior flexibilidade ao sistema, facilitando ajustes individuais e acomodando variações no alinhamento com o cabo. Essa solução mecânica, além de robusta e precisa, é de fácil manutenção e totalmente compatível com arquiteturas modulares, sendo ideal para aplicações robóticas em ambientes suspensos, como ilustrado na Figura \ref{Fork9}, que mostra o sentido do eixo do movimento do sistema de elevação.
+
+\vspace{1cm} 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{Imagens/Fork9.jpg}
+    \caption{Sentido do eixo do movimento do sistema de elevação. Fonte: Autor.}
+    \label{Fork9}
+\end{figure}
+
+A montagem desse sistema foi realizada com o uso de componentes mecânicos acessíveis e amplamente disponíveis no mercado, o que facilita tanto a reprodução quanto a manutenção do projeto. A escolha desses elementos contribui para a redução de custos e assegura a continuidade do projeto a longo prazo, uma vez que peças de reposição podem ser facilmente adquiridas. Elementos mais específicos, como suportes e peças de geometria personalizada, foram fabricados por meio de manufatura aditiva, garantindo flexibilidade no desenvolvimento e economia de recursos. Após a montagem, a estrutura demonstrou elevada robustez e estabilidade, superando as expectativas em termos de desempenho. O uso de perfis de alumínio extrudado confere versatilidade ao conjunto, permitindo futuras adaptações, como a instalação de sensores, câmeras ou outros módulos funcionais, de forma prática e modular.
+
+\clearpage
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48
+    \textwidth]{Imagens/Fork5.jpg}
+    \caption{Montagem do sistema de elevação. Fonte - Autor}.
+    \label{Fork5}
+\end{figure}
+
+
+O curso total do sistema de elevação é de 248\,mm, enquanto a altura total da estrutura corresponde a 420\,mm. Esses valores foram definidos com o objetivo de manter a proporcionalidade e a estética geral do robô em relação ao seu conjunto estrutural.Embora o robô tenha capacidade atual para transpor alguns obstáculos, sua estrutura modular foi projetada com o intuito de evoluir gradualmente, permitindo melhorias na transposição de obstáculos mais desafiadores à medida que o projeto avança. Como mencionado anteriormente, o foco principal deste protótipo é a validação da topologia mecânica adotada, permitindo analisar o desempenho do sistema de movimentação vertical antes da aplicação prática em cenários reais de inspeção.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.40\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Fork7.jpg}
+        \caption*{Sistema de elevação com Entre Eixos fechado}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.40\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Fork8.jpg}
+        \caption*{Sistema de elevação com Entre Eixos fechado}
+    \end{minipage}
+    \caption{Montagem da estrutura principal e sistema de elevação. Fonte - Autor}
+    \label{fig:duas_imagens}
+\end{figure}
+
+\subsection{Mecanismo de Acoplamento}
+
+O robô possui um sistema de roldanas ajustáveis, projetadas para abrir e fechar conforme necessário durante a liberação e recaptura do cabo ao longo da movimentação. O fechamento é feito por um mecanismo de acoplamento tipo \textit{macho-fêmea}, diretamente na roldana que assegura contato firme com o condutor e garante a tração necessária para o deslocamento. Cada roldana foi fabricada por manufatura aditiva e equipada com quatro rolamentos do tipo 608, reduzindo o atrito e promovendo um deslocamento mais suave. Ressalta-se que esse tipo de solução mecânica, especialmente o sistema de roldanas com abertura controlada, não foi identificado nas demais plataformas analisadas ao longo do Capítulo~2, caracterizando-se como uma abordagem distinta e inovadora no contexto da inspeção robótica de linhas de transmissão.
+
+O mecanismo de abertura e fechamento das roldanas foi projetado de forma semelhante a estrutura principal, composto por engrenagens e cremalheiras helicoidais, acionadas por um motor de passo NEMA 17. Esse sistema controla a aproximação das rodas ao cabo condutor, permitindo o desacoplamento temporário em pontos específicos do percurso e o posterior fechamento para retomada da tração. As roldanas foram projetadas com um formato interno côncavo e canaletas semicirculares, que se encaixam ao redor do cabo durante o fechamento. Esse encaixe melhora a aderência e garante a retomada da tração de forma confiável, mesmo sob cargas variáveis e em diferentes inclinações.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/rodas1.JPG}
+        \caption{Vista Frontal}
+        \label{fig:roda1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/rodas2.JPG}
+        \caption{Vista Lateral Esquerda}
+        \label{fig:roda2}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/rodas3.JPG}
+        \caption{Vista Inferior}
+        \label{fig:roda3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/rodas4.JPG}
+        \caption{Vista Isométrica}
+        \label{fig:roda4}
+    \end{subfigure}
+    \caption{Projeto 3D Sistema de roldanas e movimentação linear.Fonte - Autor}
+    \label{fig:sistema_roldanas}
+\end{figure}
+
+\clearpage
+
+Os mecanismos também foram fabricados utilizando manufatura aditiva e compartilham componentes padronizados, o que facilita a manutenção, reduz o número de peças sobressalentes e promove modularidade no projeto.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.95\textwidth} 
+        \centering
+        \fbox{\includegraphics[width=\linewidth,height=6cm,keepaspectratio]{Imagens/Fork asm 1.JPG}} 
+        \caption{Fechamento do mecanismo de acoplamento. Fonte - Autor}
+        \label{fig:asm1}
+    \end{minipage}
+    \vspace{10pt}s
+    \begin{minipage}[t]{0.95\textwidth}
+        \centering
+        \fbox{\includegraphics[width=\linewidth,height=6cm,keepaspectratio]{Imagens/Fork asm 2.JPG}}
+        \caption{Abertura do mecanismo de acoplamento.Fonte - Autor}
+        \label{fig:asm2}
+    \end{minipage}
+\end{figure}
+
+As roldanas são fixadas a duas hastes que deslizam sobre um perfil de alumínio 20×20\,mm, utilizando um sistema de rolamentos integrados a pequenas roldanas de borracha, como ilustrado nas Figuras \ref{fig:asm1} e \ref{fig:asm2}. Esse mecanismo, amplamente utilizado em impressoras 3D e máquinas \textit{CNC} de pequeno porte, é conhecido por seu baixo custo, facilidade de montagem em aplicações de movimentação linear. Sua simplicidade e eficiência tornam-no ideal para projetos que exigem precisão, como sistemas de automação, robótica e prototipagem rápida. Além disso, sua capacidade de operar com repetibilidade e baixa manutenção é um grande diferencial. As máquinas \textit{CNC} (abreviação de \textit{Computer Numerical Control}) são sistemas automatizados que utilizam comandos numéricos para controlar o movimento de ferramentas, permitindo a fabricação de peças com alta precisão, flexibilidade e repetibilidade.
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.4\textwidth} % [t] alinha pelo topo
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/rodas5}
+        \caption{Roldana de acoplamento montada. Fonte: Autor.}
+        \label{fig:roda_montada_1}
+    \end{minipage}
+    \vspace{10pt} % Espaço vertical entre as imagens
+    \begin{minipage}[t]{0.4\textwidth} % [t] alinha pelo topo
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/rodas6}
+        \caption{Roldana de acoplamento montada. Fonte: Autor.}
+        \label{fig:roda_montada_2}
+    \end{minipage}
+\end{figure}
+
+
+Além disso, o sistema conta com um mecanismo de ajuste que permite regular a folga entre as roldanas e o perfil, garantindo um deslizamento suave e preciso, com baixa resistência, o que reduz significativamente o esforço exigido do atuador. As roldanas utilizadas possuem diâmetro externo de 160 mm e diâmetro primitivo de 124,6 mm — dimensões definidas principalmente com base nos limites das áreas úteis das impressoras 3D disponíveis, mas que se mostraram adequadas às proporções e às necessidades operacionais do robô.
+
+
+\subsection{Mecanismo de Fixação (Garra)}
+
+A garra do robô foi projetada para garantir uma fixação segura ao cabo durante a transposição de obstáculos. As pinças foram moldadas de acordo com a geometria do cabo, proporcionando uma aderência  sem danos, o que contribui para a estabilidade do robô na inspeção das linhas de transmissão.
+
+Antes que uma das roldanas se abra, a garra é acionada por um motor de passo Leadshine CS-M22313 com malha fechada. Esse motor de passo controla o movimento da garra.
+
+O mecanismo de abertura das pinças consiste em uma barra roscada métrica M8 com passo de 1.25\,mm, acoplada diretamente ao eixo de um motor de passo por meio de um acoplamento elástico impresso em 3D em TPU (Poliuretano Termoplástico, Shore 95A) que permite a transmissão eficiente do torque mesmo em casos de desalinhamento axial de até 2\,mm , convertendo o movimento rotativo do motor em deslocamento linear através do engrenamento entre a rosca da barra e uma porca anti-folga em POM (Poliacetal). 
+
+Esta configuração permite conversão de movimento rotativo em linear através do princípio do parafuso de potência, conforme descrito por: 
+
+\begin{equation}  
+\Delta x = n \cdot p  
+\end{equation}  
+
+onde:  
+\begin{itemize}  
+\item $\Delta x$: Deslocamento linear (mm)  
+\item $n$: Número de revoluções do motor  
+\item $p$: Passo da rosca (1.25\,mm)  
+\end{itemize}
+
+A seleção do TPU como material para o acoplamento, impresso com 100\% de preenchimento e orientação de camada otimizada, garante durabilidade contra fadiga mecânica enquanto mantém a flexibilidade necessária para compensar irregularidades na transmissão de força. O curso total do sistema é de 160\,mm, permitindo que as pinças se adaptem a cabos com diferentes diâmetros a figura \ref{gripper1} apresenta o projeto desenvolvido em ambiente computacional da garra.  
+
+\begin{figure}[htbp]  
+    \centering  
+    \includegraphics[width=1\textwidth]{Imagens/Gripper fechado 1.jpg}  
+    \caption{Projeto 3D da garra. Fonte: Autor.}  
+    \label{gripper1}  
+\end{figure}  
+
+O sistema completo opera com uma resolução de posicionamento de 0,02mm por micro passo do motor, proporcionando uma boa precisão no controle do movimento. Essa característica é essencial para aplicações que exigem ajustes delicados e repetíveis. Além disso, o sistema permite a configuração da força de aperto em uma faixa que varia entre 10N e 120~N, adaptando-se a diferentes necessidades operacionais. 
+
+A relação entre o deslocamento e a força aplicada garante um desempenho consistente e controlado, sendo que a força de aperto é descrita por:
+
+\begin{equation}
+F = \frac{2\pi \eta \tau}{p}
+\label{eq:forca_aperto}
+\end{equation}  
+
+onde:  
+\begin{itemize}
+\item $F$: Força normal de aperto (N)  
+\item $\eta$: Eficiência mecânica do sistema (\%)  
+\item $\tau$: Torque do motor (N$\cdot$m)  
+\end{itemize}  
+
+Este projeto combina simplicidade construtiva com robustez mecânica, resultando em um conjunto funcional confiável para operações em ambientes suspensos. Todos os componentes que compõem a garra foram produzidos por meio de manufatura aditiva, o que possibilitou a rápida fabricação e o teste de diversas versões, permitindo ajustes e otimizações até se alcançar o formato final. Essa abordagem flexível foi fundamental para aprimorar o desempenho do mecanismo. A versão final apresentou um bom comportamento durante a operação, oferecendo elevado torque, movimentação ágil no fechamento e abertura.
+
+ Durante a montagem do conjunto, foram utilizados parafusos M5 em aço inoxidável, garantindo resistência à corrosão, robustez estrutural e confiabilidade em ambientes externos ou expostos a intempéries
+
+\vspace{1cm}
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Gripper aberto 3.JPG}
+        \caption*{Modelo 3D Garra aberta }
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/Gripper fechado 3.JPG}
+        \caption*{Modelo 3D Garra fechada}
+    \end{minipage}
+    \caption{Modelo 3D Garra PTLIR. Fonte - Autor}
+    \label{fig:garras}
+\end{figure}
+
+Através de sucessivas iterações de projeto, foi possível otimizar o formato e o sistema de montagem, resultando em uma solução robusta e confiável para a fixação ao cabo condutor. A Figura~\ref{gripper1e2} apresenta as versões desenvolvidas durante o processo de aprimoramento, evidenciando as evoluções no design e na funcionalidade do mecanismo.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1
+    \textwidth]{Imagens/gripper2 fechado.jpg}
+    \caption{Garra robô PTLIR Versões 1 e 2. Fonte: Autor}.
+    \label{gripper1e2}
+\end{figure}
+
+.
+
+Além disso, a base da garra foi projetada de forma versátil para acomodar motores nos padrões NEMA 17 e NEMA 23, permitindo a utilização tanto do modelo CS-M21708 quanto do modelo CS-M22313, aproveitando a compatibilidade de características como distância entre furos de fixação, diâmetro e comprimento do eixo. Dessa maneira, foi possível adotar o mesmo sistema de montagem para ambos. Inicialmente, os testes foram realizados com o motor CS-M21708; no entanto, a substituição pelo motor CS-M22313 resultou em um desempenho significativamente superior, oferecendo maior torque e velocidade, o que proporcionou um acionamento mais rápido do mecanismo de acoplamento. As principais diferenças entre os motores utilizados são apresentadas na Tabela~\ref{tab:comparativo_motores}, que resume os parâmetros relevantes para a aplicação.
+
+\vspace{1cm}
+\begin{table}[htbp]
+\centering
+\caption{Comparativo entre os atuadores. Fonte \cite{leadshine2025}}
+\label{tab:comparativo_motores}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Parâmetro}         & \textbf{CS-M22313} & \textbf{CS-M21708} \\ \hline
+Torque                     & 1,3 N.m         & 0,8 N.m            \\ \hline
+Corrente por fase          & 4,0 A           & 2,5 A              \\ \hline
+Ângulo do passo            & 1,8°            & 1,8°               \\ \hline
+Inércia do rotor           & 0,3 kg.cm²       & 0,11 kg.cm²         \\ \hline
+Velocidade nominal (RPM)   & 2500 rpm        & 2500 rpm           \\ \hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Montagem Final e Integração dos Sistemas mecânicos}
+
+Com todos os subsistemas mecânicos desenvolvidos e testados individualmente, foi possível realizar a montagem final do robô de inspeção. A estrutura principal serviu como base para a integração dos conjuntos de locomoção, dos mecanismos de elevação das roldanas e do sistema de ajuste do entre-eixos, como ilustrado na Figura \ref{Main 4}.
+
+A montagem foi realizada de forma modular, com cada módulo sendo montado de maneira independente antes de ser integrado à estrutura principal. A modularidade do projeto permitiu ajustes independentes durante o processo de montagem, garantindo o correto posicionamento dos atuadores e a livre movimentação das partes móveis.
+
+O alinhamento entre os sistemas de roldanas e os mecanismos de acoplamento foi um aspecto crítico para assegurar que o robô mantivesse contato estável com o cabo durante os testes de deslocamento. Além disso, a integração dos motores, suportes e engrenagens à estrutura foi realizada com especial atenção ao balanceamento, garantindo que as forças geradas durante a operação fossem devidamente distribuídas.
+
+A montagem final também possibilitou a validação prática da compatibilidade entre os sistemas desenvolvidos, confirmando que todos os subsistemas mecânicos operam de maneira harmônica. A estrutura resultante apresentou excelente rigidez, simplicidade de manutenção e facilidade para futuras expansões, com espaço reservado para a integração de sensores, câmeras e sistemas embarcados.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{Imagens/Main 4.JPG}
+    \caption{Projeto 3D PTLIR - Perspectiva Isométrica. Fonte: Autor}
+    \label{Main 4}
+\end{figure}
+
+O robô projetado apresenta seis graus de liberdade (DOF, do inglês \textit{degrees of freedom}), um conceito fundamental na robótica, onde cada grau de liberdade representa um movimento independente controlável, seja ele linear ou rotacional. Os seis graus de liberdade deste robô incluem: o ajuste do entre-eixos, dois mecanismos de elevação independentes, o ajuste da largura das rodas e o movimento de abertura/fechamento da garra.
+
+O primeiro grau de liberdade refere-se ao ajuste do entre-eixos, que permite modificar a distância entre os módulos de tração. Esse ajuste é essencial para adaptar o robô ao diâmetro dos cabos, garantindo uma melhor aderência e estabilidade. O segundo e terceiro graus de liberdade são representados pelos movimentos verticais independentes dos mecanismos de elevação. Esses mecanismos possibilitam o ajuste separado da altura em cada extremidade do robô, assegurando o nivelamento adequado e um contato uniforme com os cabos, o que é crucial para o desempenho da inspeção.
+
+Os quarto e quinto graus de liberdade estão relacionados ao ajuste individual da largura de cada roda. Esse mecanismo é crucial para garantir a estabilidade e a tração do robô durante o deslocamento sobre os cabos, permitindo que o robô se adapte a diferentes condições de superfície e geometria dos cabos. O sexto grau de liberdade refere-se ao movimento linear de abertura e fechamento da garra, um componente vital para a captura e liberação controlada de cabos e objetos durante as operações de inspeção.
+
+Esses seis graus de liberdade operam de maneira integrada e coordenada, possibilitando a sincronização eficiente entre os subsistemas mecânicos. Essa integração é essencial para a adaptação do robô a diferentes condições operacionais e a variação no diâmetro dos cabos, mantendo a alta eficiência e precisão nas tarefas de inspeção em uma variedade de cenários.
+
+Conforme ilustrado nas Figuras~\ref{dimensoes1} e~\ref{dimensoes2}, o robô possui dimensões compactas, com 500~mm de comprimento, 292~mm de largura máxima e 520~mm de altura até o centro do eixo, o que combina estabilidade e manobrabilidade. As figuras representam os estados possíveis de dimensões máximas e mínimas em todos os posicionamentos do robô. Essa topologia compacta facilita o posicionamento e o ajuste em campo, atendendo aos requisitos de espaço restrito sem comprometer a rigidez estrutural do robô. O espaçamento entre as rodas, aproximadamente 30~mm, é projetado para proporcionar a melhor estabilidade durante a operação. Quando o robô está com a elevação total, sua altura atinge 640~mm, permitindo maior flexibilidade para ajustar-se a diferentes posições dos cabos. Com o entre-eixos fechado, o comprimento total do robô é reduzido para 280~mm.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1
+    \textwidth]{Imagens/dimensoes1.JPG}
+    \caption{Vista Frontal com Dimensões. Fonte: Autor}.
+    \label{dimensoes1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1
+    \textwidth]{Imagens/dimensoes2.JPG}
+    \caption{Vista Lateral Esquerda com Dimensões. Fonte: Autor}.
+    \label{dimensoes2}
+\end{figure}
+
+Após a conclusão da montagem, foram realizados os primeiros testes estáticos e de movimentação, com o objetivo de verificar não apenas o alinhamento dos sistemas mecânicos, mas também a rigidez estrutural e a atuação precisa dos motores em diversas condições de operação. Esses testes foram essenciais para garantir que todos os componentes do robô estivessem funcionando corretamente, sem interferências ou desalinhamentos que pudessem comprometer o desempenho durante as operações reais. Durante os testes, o robô demonstrou um desempenho estável, com os mecanismos operando de forma coordenada e suave, sem falhas ou comportamentos inesperados, como pode ser observado nas Figuras~\ref{ASM1} e~\ref{ASM2}.
+
+\vspace{1cm}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Imagens/ASM1.JPG}
+    \caption{Posição 1 - PTLIR. Fonte: Autor.}
+    \label{ASM1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Imagens/ASM2.JPG}
+    \caption{Posição 1 Perspectiva - PTLIR. Fonte: Autor.}
+    \label{ASM2}
+\end{figure}
+
+
+A estrutura do robô apresentou uma excelente distribuição de peso, o que se refletiu diretamente em sua estabilidade ensaios simulados  de acoplamento ao cabo, permitindo um controle mais eficiente e seguro. Este aspecto foi levado em consideração, pois a estabilidade do robô é fundamental em ambientes operacionais.
+
+A análise desses testes iniciais permitiu confirmar a eficácia da integração mecânica entre os componentes, proporcionando um protótipo sólido para a realização de ajustes finos nos sistemas antes da implementação dos sistemas eletrônicos e de controle. Esses testes também ajudaram a identificar áreas que poderiam ser otimizadas, principalmente no que se refere ao ajuste da mobilidade e ao comportamento do robô em diferentes configurações de posicionamento, o que é essencial para sua adaptação a diferentes cenários operacionais.
+
+Além disso, essas simulações e observações realizadas durante os testes iniciais indicaram que a estrutura do robô responde de forma adequada a variações no posicionamento e nas condições operacionais, como mudanças no peso ou na distribuição de forças, isso garante a eficiência e a adaptabilidade do sistema em ambientes de inspeção, onde as condições podem variar significativamente de uma operação para outra. Com base nos resultados obtidos nesta fase de testes, é possível agora realizar ajustes adicionais para aprimorar o comportamento do robô em diferentes cenários operacionais, assegurando sua funcionalidade e desempenho de maneira mais  eficiente.
+
+As imagens a seguir ilustram as outras posições possíveis do robô PTLIR, fornecendo uma visão detalhada de como a plataforma pode se adaptar a diferentes configurações de operação. Cada posição foi projetada para permitir a capacidade de transpor obstáculos, demonstrando sua versatilidade em responder a variações nas condições operacionais. Através de ajustes nas articulações e nos sistemas de movimentação, o robô pode se posicionar adequadamente para ultrapassar diferentes componentes da linha, dependendo da situação encontrada durante a missão de inspeção.
+
+A Figura~\ref{ASM3} mostra o robô na Posição 2, onde ele assume uma configuração que permite maior alcance vertical. Esse posicionamento é em conjunto com o entre eixos fechado é a posição normal de viagem do robô, a Figura~\ref{ASM4} ilustra a Posição 3, na qual tanto o entre-eixos quanto os mecanismos verticais estão totalmente ajustados para uma configuração mais compacta, proporcionando uma disposição diferente dos componentes do robô.
+
+Essas diferentes posições também mostram a capacidade do PTLIR de se ajustar e assim superar os obstáculos presentes nas linhas de transmissão. 
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/ASM3.JPG}
+        \caption{Posição 2 - PTLIR. Fonte: Autor.}
+        \label{ASM3}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/ASM4.JPG}
+        \caption{Posição 3 - PTLIR. Fonte: Autor.}
+        \label{ASM4}
+    \end{minipage}
+    \caption{Posições 2 e 3 do PTLIR. Fonte: Autor.}
+\end{figure}
+
+Os dados a seguir são extraídos do modelo 3D do robô, que foram obtidos através da análise de propriedades de massa no \textit{SolidWorks}.
+
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{Propriedade} & \textbf{Valor} \\ \hline
+        \textbf{Massa (g)} & 8960.63 g (8.96 kg) \\ \hline
+        \textbf{Volume (mm³)} & 4,409,017.26 mm³ (4409.02 cm³) \\ \hline
+        \textbf{Área de Superfície (mm²)} & 3,552,835.22 mm² (3552.83 cm²) \\ \hline
+        \textbf{Centro de Massa (mm)} & X = -57.29, Y = 161.91, Z = 485.20 \\ \hline
+        \textbf{Momento de Inércia (X)} & 82,121,527.61 g·mm² \\ \hline
+        \textbf{Momento de Inércia (Y)} & 295,046,647.22 g·mm² \\ \hline
+        \textbf{Momento de Inércia (Z)} & 329,343,179.08 g·mm² \\ \hline
+        \textbf{Momento de Inércia Total (X)} & 2,673,566,137.79 g·mm² \\ \hline
+        \textbf{Momento de Inércia Total (Y)} & 2,221,048,441.82 g·mm² \\ \hline
+        \textbf{Momento de Inércia Total (Z)} & 559,552,585.22 g·mm² \\ \hline
+    \end{tabular}
+    \caption{Propriedades de Massa e Inércia do Robô. Fonte: Autor.}
+    \label{tab:mass_properties}
+\end{table}
+
+A massa do robô é de 8960.63 g, o que equivale a 8.96 kg, e sua área de superfície é de 3,552,835.22 mm². A distribuição de massa é importante para entender o comportamento do robô durante a movimentação, especialmente em termos de equilíbrio e resistência a forças externas.
+
+O centro de massa do robô está localizado em X = -57.29 mm, Y = 161.91 mm e Z = 485.20 mm. Essa localização influencia a estabilidade do robô, especialmente durante a transposição de obstáculos.
+
+Os momentos de inércia calculados para os eixos X, Y e Z são essenciais para compreender o movimento rotacional do robô. O momento de inércia ao redor do eixo X é 82,121,527.61 g·mm², no eixo Y é 295,046,647.22 g·mm² e no eixo Z é 329,343,179.08 g·mm². Esses valores refletem a resistência do robô à rotação em torno de cada eixo.
+
+Finalmente, os momentos de inércia totais para cada eixo (X, Y, Z) são significativamente maiores, evidenciando como a distribuição de massa afeta a dinâmica do robô quando ele se move e realiza operações de inspeção.
+
+O centro de massa do robô é indicado pelo círculo vermelho nas imagens a seguir. A Figura \ref{M1} apresenta a vista frontal do centro de gravidade, com o círculo vermelho destacando a localização do centro de massa na direção do eixo frontal do robô. Em seguida, a Figura \ref{M2} ilustra a vista lateral, mostrando a posição do centro de massa ao longo do eixo lateral. A Figura \ref{M3}, com a vista superior, revela a localização do centro de massa na direção superior, essencial para a análise de estabilidade em diferentes orientações. Por fim, a Figura \ref{M4} mostra a vista isométrica, uma visão tridimensional do protótipo, onde o círculo vermelho indica como as diferentes vistas interagem para determinar a posição geral do centro de gravidade.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/massa1.JPG}
+        \caption{Vista Frontal Centro de gravidade - PTLIR}
+        \label{M1}
+    \end{minipage} \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/massa2.JPG}
+        \caption{Vista Lateral Centro de gravidade - PTLIR}
+        \label{M2}
+    \end{minipage}
+    
+    \vspace{1cm}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/massa3.JPG}
+        \caption{Vista Superior Centro de gravidade - PTLIR}
+        \label{M3}
+    \end{minipage} \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Imagens/massa4.JPG}
+        \caption{Vista Isométrica Centro de gravidade - PTLIR}
+        \label{M4}
+    \end{minipage}
+    \caption{Vistas do Centro de Gravidade do PTLIR. Fonte: Autor.}
+    \label{fig:centro_gravidade}
+\end{figure}
+
+ A Tabela \ref{tab:componentes_split} apresenta a lista completa de componentes mecânicos do robô, dividida em duas seções para melhor visualização. Esta estrutura reflete a organização modular do projeto, onde cada peça foi selecionada para atender aos requisitos de funcionalidade e integração mecânica. Os componentes incluem elementos estruturais, sistemas de transmissão e subsistemas, com quantidades que variam conforme sua aplicação no conjunto.
+
+\begin{table}[htbp]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \begin{tabular}{|c|l|c|}
+            \hline
+            \textbf{\#} & \textbf{Filename} & \textbf{QTD.} \\ \hline
+            1 & Main Profile & 2 \\ \hline
+            2 & Main Plate & 2 \\ \hline
+            3 & Linear Guide & 2 \\ \hline
+            4 & M8UU & 4 \\ \hline
+            5 & Motor Mount & 1 \\ \hline
+            6 & Nema 23 & 2 \\ \hline
+            7 & Idler Gear & 1 \\ \hline
+            8 & Linear coupling & 4 \\ \hline
+            9 & Lower Rack & 2 \\ \hline
+            10 & Upper Rack & 2 \\ \hline
+            11 & Profile 20x20x200 & 2 \\ \hline
+            12 & Profile 20x20x400 & 4 \\ \hline
+            13 & 38X38X15 & 4 \\ \hline
+            14 & Profile 20x20x140 & 2 \\ \hline
+            15 & Nema 17 & 4 \\ \hline
+            16 & Coupling & 2 \\ \hline
+            17 & TR8 & 2 \\ \hline
+            18 & TR8 Nut & 2 \\ \hline
+            19 & Kit Guide A & 4 \\ \hline
+            20 & Fork R & 2 \\ \hline
+            21 & Fork L & 2 \\ \hline
+        \end{tabular}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \begin{tabular}{|c|l|c|}
+            \hline
+            \textbf{\#} & \textbf{Filename} & \textbf{QTD.} \\ \hline
+            22 & Male Wheel & 2 \\ \hline
+            23 & Female Wheel & 2 \\ \hline
+            24 & Kit Guide B & 4 \\ \hline
+            25 & Nema 17 Mount & 2 \\ \hline
+            26 & Nut Holder & 2 \\ \hline
+            27 & Nema 17 Inverted Mount & 2 \\ \hline
+            28 & Idler Gear 2 & 2 \\ \hline
+            29 & Neoyama AK555 & 2 \\ \hline
+            30 & Roll Mount & 4 \\ \hline
+            31 & Lower Rack 1 & 2 \\ \hline
+            32 & Upper Rack 1 & 2 \\ \hline
+            33 & Roll Guide & 2 \\ \hline
+            34 & Bearing Roll & 2 \\ \hline
+            35 & Gripper Mount & 1 \\ \hline
+            36 & Base nema17-23 & 1 \\ \hline
+            37 & Link A & 4 \\ \hline
+            38 & Link B & 4 \\ \hline
+            39 & Link C & 2 \\ \hline
+            40 & M8 Nut Holder & 1 \\ \hline
+            41 & Grip 4 cable & 2 \\ \hline
+            42 & Gripper Spacer & 1 \\ \hline
+        \end{tabular}
+    \end{minipage}
+    \caption{Lista de componentes mecânicos dividida em duas seções. Fonte: Autor.}
+    \label{tab:componentes_split}
+\end{table}
+
+Como síntese visual da arquitetura mecânica discutida, a Figura \ref{explodida} apresenta um diagrama de vista explodida do robô, detalhando:  
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Imagens/explodida.JPG}
+    \caption{Vista explodida - PTLIR. Fonte: Autor.}
+    \label{explodida}
+\end{figure}
+
+\subsection{Atuadores e Drivers}
+
+O protótipo \textbf{PTLIR} foi equipado com um conjunto robusto de atuadores eletromecânicos, fundamentais para a execução de suas operações de inspeção em linhas de transmissão. No total, o robô utiliza \textbf{seis motores de passo} e \textbf{dois motores de corrente contínua com redução}, além de sistemas de transmissão mecânica associados para transformar o movimento dos atuadores em ações precisas no sistema robótico.
+
+Entre os motores de passo empregados, destacam-se dois modelos \textbf{CS-M22313}, selecionados confiabilidade operacional. Esses motores são responsáveis pelas funções mais críticas do sistema: o motor \textit{M1} é encarregado da \textbf{abertura do entre-eixos}, enquanto o motor \textit{M2} comanda a \textbf{garra de ancoragem}, garantindo a fixação segura do robô nas linhas durante a operação. 
+
+As principais características técnicas do motor CS-M22313, que justificam sua escolha para essas funções, são apresentadas na Tabela~\ref{tab:motor_specs}. Dentre elas, destacam-se o torque estático de 1.3 N$\cdot$m, a corrente nominal de 4.0 A e a estrutura compacta com proteção IP40, atributos que asseguram tanto a força necessária quanto a resistência a condições ambientais adversas.
+
+
+\vspace{2cm}
+\begin{table}[htbp]
+    \centering
+    \caption{Especificações técnicas do motor CS-M22313Fonte: \cite{leadshine2025}.}
+    \label{tab:motor_specs}
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{Parâmetro} & \textbf{Especificação} \\ \hline
+        Modelo & CS-M22313 \\ \hline
+        Série & CS-M \\ \hline
+        Fases & 2 \\ \hline
+        Frame NEMA & 23 \\ \hline
+        Comprimento & 75 mm \\ \hline
+        Torque estático & 1.3 N$\cdot$m \\ \hline
+        Corrente nominal & 4.0 A \\ \hline
+        Diâmetro do eixo & 8 mm \\ \hline
+        Distância entre furos & 38.1 mm \\ \hline
+        Proteção (IP) & IP40 \\ \hline
+        Resistência por fase & 0.42 $\Omega$ \\ \hline
+        Indutância por fase & 1.6 mH \\ \hline
+        Inércia do rotor & 0.30 kg$\cdot$cm$^2$ \\ \hline
+        Peso & 0.9 kg \\ \hline
+    \end{tabular}
+\end{table}
+
+\clearpage
+
+A relação entre torque e velocidade é um aspecto fundamental para a análise do desempenho de motores de passo em aplicações robóticas. Conforme ilustrado na Figura~\ref{Gráfico Torque x Velocidade do Motor CS-M22313}, observa-se que o torque disponível do motor \textbf{CS-M22313} diminui progressivamente à medida que a velocidade de operação aumenta. Este comportamento é típico de motores de passo, resultante das limitações dinâmicas impostas pela indutância das fases e pela capacidade do driver em manter a corrente adequada em altas velocidades. Em baixas rotações, o motor oferece seu torque máximo, o que é essencial para operações que exigem elevada força de sustentação ou movimentações precisas sob carga, como as realizadas pela garra de ancoragem e pelo mecanismo de abertura do entre-eixos do \textbf{PTLIR}.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{Imagens/grafico-nema-23.jpg}
+    \caption{d. Fonte: \cite{leadshine2025}.}
+    \label{Gráfico Torque x Velocidade do Motor CS-M22313}
+\end{figure}
+
+
+Dois motores de passo do modelo \textbf{CS-M21708} são empregados no robô para os \textbf{movimentos verticais}, sendo denominados \textit{M3} e \textit{M4}. Esses motores são responsáveis pelo ajuste da posição do robô em relação à linha inspecionada, permitindo que o \textbf{PTLIR} realize movimentos verticais , ajustando sua altura conforme necessário para a inspeção e transposição de obstáculos.
+
+A seguir, a Tabela~\ref{tab:motor_specs2} apresenta as especificações técnicas detalhadas do motor \textbf{CS-M21708}, que destaca sua capacidade de torque, corrente nominal e outros parâmetros essenciais para sua aplicação nos movimentos verticais do robô.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Especificações técnicas do motor CS-M21708 Fonte:\cite{leadshine2025}}
+    \label{tab:motor_specs2}
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{Parâmetro} & \textbf{Especificação} \\ \hline
+        Modelo & CS-M21708 \\ \hline
+        Série & CS-M \\ \hline
+        Fases & 2 \\ \hline
+        Frame NEMA & 17 \\ \hline
+        Comprimento & 83 mm \\ \hline
+        Torque estático & 0.8 N$\cdot$m \\ \hline
+        Corrente nominal & 1.5 A \\ \hline
+        Diâmetro do eixo & 5 mm \\ \hline
+        Distância entre furos & 22 mm \\ \hline
+        Proteção (IP) & IP40 \\ \hline
+        Resistência por fase & 1.0 $\Omega$ \\ \hline
+        Indutância por fase & 2.40 mH \\ \hline
+        Inércia do rotor & 0.11 kg$\cdot$cm$^2$ \\ \hline
+        Peso & 0.75 kg \\ \hline
+    \end{tabular}
+\end{table}
+
+O gráfico apresentado na Figura~\ref{Gráfico Torque x Velocidade do Motor CS-M21708} ilustra a relação entre o torque e a velocidade para o motor de passo \textbf{CS-M21708}.
+
+A análise do gráfico também auxilia na escolha de velocidades adequadas para os movimentos do robô, otimizando a energia consumida e garantindo a precisão no controle de altura, especialmente em tarefas que exigem ajustes delicados na posição do robô em relação à linha de transmissão.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Imagens/grafico-nema-17.jpg}
+    \caption{Gráfico Torque x Velocidade do Motor CS-M21708. Fonte: \cite{leadshine2025}.}
+    \label{Gráfico Torque x Velocidade do Motor CS-M21708}
+\end{figure}
+
+A Figura \ref{M3} ilustra o motor \textit{M3}, modelo CS-M21708, montado em sua posição de operação, com o acoplamento elástico conectado mecanicamente ao fuso trapezoidal, o qual realiza a conversão do movimento rotacional em linear. Este motor está fixado no perfil de alumínio 20x20, com sua posição ajustada para garantir o alinhamento e a estabilidade do sistema. A montagem foi projetada de forma a manter o motor paralelo à estrutura do robô. O motor está fixado por um montante desenvolvido por manufatura aditiva, além de otimizar a distribuição de peso e a rigidez da estrutura. Essa abordagem de montagem, que integra a manufatura aditiva, visa proporcionar maior resistência e durabilidade, atendendo às necessidades de desempenho do robô em seus testes de validação
+\vspace{2cm}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Imagens/M3.jpg}
+    \caption{M3 - Motor CS-M21708. Fonte: Autor}
+    \label{Motor3}
+\end{figure}
+\clearpage
+
+Para complementar o sistema, dois motores de passo \textbf{NEMA 17 genéricos} são empregados no mecanismo de \textbf{abertura e fechamento das rodas de apoio}, identificados como \textit{M5} e \textit{M6}. Esses motores são responsáveis pelo ajuste da posição das rodas, realizando os movimentos de abertura e fechamento. As especificações técnicas desses motores estão apresentadas na Tabela \ref{tab:nema17_generico}, que inclui parâmetros como corrente nominal, torque estático e inércia do rotor.
+
+Além disso, o desempenho dos motores \textbf{NEMA 17} é ilustrado no gráfico de torque versus velocidade mostrado na Figura \ref{Gráfico Torque x Velocidade do Motor NEMA 17}, o qual apresenta a relação entre o torque fornecido pelo motor e sua velocidade de operação, permitindo uma análise da eficiência do motor em diferentes condições de carga.
+
+\vspace{1cm}
+\begin{table}[htbp]
+    \centering
+    \caption{Especificações do motor NEMA 17 genérico - Modelo 17H2031}
+    \label{tab:nema17_generico}
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{Parâmetro} & \textbf{Valor} \\ \hline
+        Modelo & 17H2031 \\ \hline
+        Corrente (RMS) & 1.2 A \\ \hline
+        Resistência & 1.7 $\Omega$ \\ \hline
+        Indutância & 2.3 mH \\ \hline
+        Torque estático & 0.16 N$\cdot$m \\ \hline
+        Inércia do rotor & 23 g$\cdot$cm$^2$ \\ \hline
+        Comprimento & 31 mm \\ \hline
+        Massa & 200 g \\ \hline
+    \end{tabular}
+\end{table}
+
+\vspace{1cm}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Imagens/N17.jpg}
+    \caption{Gráfico Torque x Velocidade do Motor NEMA 17. Fonte: \cite{dingsmotionusa}.}
+    \label{Gráfico Torque x Velocidade do Motor NEMA 17}
+\end{figure} 
+\clearpage  
+
+
+O robô também utiliza dois motores \textbf{Neoyama AK555 / 11.1PF12R83CE} com caixa de redução, que compõem o sistema de tração principal, fornecendo o torque necessário para a movimentação do robô. Estes motores, com uma tensão nominal de 12V e operando em uma faixa de 6V a 24V, oferecem uma rotação de até 83 RPM sem carga. A corrente máxima é de 1,6A, com um torque máximo de 11,1 kgf.cm. No momento da partida, o motor exige uma corrente de 6A e gera um torque de partida de 53 kgf.cm. A combinação estratégica desses atuadores permite ao \textbf{PTLIR} realizar uma ampla gama de movimentos coordenados, garantindo alta adaptabilidade, estabilidade e precisão durante as missões de inspeção. As dimensões dos motores são 37 mm de diâmetro e 108,6 mm de comprimento, com um peso de 306 g. As especificações completas do motor podem ser vistas no datasheet \cite{neoyama2025}. A Figura \ref{DC} mostra o motor Neoyama AK555/11.1PF12R83CE.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{Imagens/DC.jpg}
+    \caption{Motor Neoyama AK555/11.1PF12R83CE. Fonte: Autor}
+    \label{DC}
+\end{figure} 
+ 
+
+Os motores \textit{M1} a \textit{M4} do sistema de movimentação do robô PTLIR são controlados por meio do driver CS-D508, que integra controle em malha fechada. No controle em malha fechada, sensores de posição e outros dispositivos de \textit{feedback} são utilizados para monitorar a movimentação dos motores em tempo real, permitindo ajustes constantes durante o funcionamento. Isso assegura que o sistema corrija quaisquer variações ou falhas que possam surgir, como mudanças na carga ou resistência no ambiente de operação.
+
+Com essa configuração, o \textit{driver} CS-D508 pode ajustar automaticamente os sinais enviados aos motores, garantindo que a posição, a velocidade e o torque sejam mantidos conforme as exigências da tarefa. Esse \textit{feedback} contínuo permite que o robô opere com bastante precisão, evitando erros de posicionamento que poderiam comprometer suas funções.
+
+O CS-D508 oferece uma série de características técnicas que aprimoram o desempenho do sistema. A sua capacidade de ajustar a corrente de operação através de software é uma dessas características, permitindo uma otimização contínua do consumo de energia, o que resulta em maior eficiência e redução de aquecimento. A função de redução automática de corrente para velocidade zero é um recurso que ajuda a preservar a vida útil dos motores e a reduzir o consumo de energia quando o robô não está em movimento.
+
+Outro aspecto importante do CS-D508 é a proteção contra ruídos, aspecto mencionado no \textit{datasheet} do fabricante, encontrado em \cite{leadshine2025}, que é um fator crítico em sistemas de controle de motores, já que os sinais elétricos podem interferir no funcionamento do sistema de controle. A implementação de um filtro antirruído no driver garante que esses interferentes sejam minimizados, resultando em um sistema de controle mais robusto.
+
+Esses \textit{drivers} foram posicionados na parte inferior do robô, facilitando a organização dos cabos de entrada e saída de sinais de forma que não fiquem visíveis. Essa disposição não apenas melhora a estética do sistema, mas também minimiza a possibilidade de danos aos cabos durante o funcionamento. A Figura \ref{driver1} ilustra o posicionamento dos \textit{drivers} CS-D508 na estrutura do robô.
+
+\vspace{1cm}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{Imagens/driver 1.jpg}
+    \caption{\textit{Driver} CS-D508. Fonte: Autor}
+    \label{driver1}
+\end{figure} 
+\clearpage
+
+Os motores \textit{M5} e \textit{M6} do sistema de movimentação do robô PTLIR são controlados pelo driver TB6560, um driver de boa eficiência. 
+
+O TB6560 é alimentado por uma tensão de entrada que varia entre 10V e 35VDC, com uma tensão recomendada de 24VDC. A corrente de saída do driver pode variar de 0,5 a 3A, dependendo da configuração e das necessidades específicas do motor no caso dos motores \textit{M5} e \textit{M6} a corrente máxima foi configurada para 1,2 amperes, garantindo que os motores funcione dentro dos limites ideais de potência.
+
+Ambos os drivers foram montados em um suporte desenvolvido por meio de manufatura aditiva, sendo posicionados de forma paralela aos motores. Esse arranjo facilita a organização dos cabos de conexão, garantindo uma passagem ordenada. A Figura \ref{driver1} ilustra a montagem do \textit{driver}, evidenciando como os componentes estão dispostos para facilitar o acesso e a manutenção.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{Imagens/driver2.jpg}
+    \caption{\textit{Driver} TB6560. Fonte: Autor}
+    \label{driver2}
+\end{figure} 
+
+Esse driver pode operar em uma faixa de temperatura de -10°C a +45°C, o que assegura seu bom desempenho em condições ambientais variadas, com dimensões de 75mm de largura, 50mm de profundidade e 32mm de altura, é compacto o que facilita sua integração ao sistema de controle do robô. Seu peso de apenas 73g contribui para a leveza e a eficiência do sistema de movimentação, sem adicionar carga excessiva aos componentes mecânicos do robô.
+\clearpage
+
+Para o controle dos motores de tração, foi utilizado o driver L298, um controlador de ponte H amplamente utilizado para o controle de motores de corrente contínua (DC) e motores de passo. Sua principal característica é a capacidade de controlar a direção e a velocidade de rotação dos motores, utilizando sinais de entrada para determinar a polaridade e a modulação por largura de pulso (PWM) para controlar a velocidade. Este componente pode operar com uma tensão de alimentação variando de 4,5V a 46V e fornecer até 2A por canal, o que o torna adequado para motores de pequeno e médio porte.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{Imagens/l298.jpg}
+    \caption{\textit{Driver} L298. Fonte: Autor}
+    \label{driver3}
+\end{figure} 
+
+Em termos de aplicações, o L298 é utilizado principalmente em robôs móveis, sistemas de automação e controle de movimento, além de ser uma opção viável para o controle de motores de passo em projetos de menor complexidade. Sua capacidade de fornecer até 2A por canal é suficiente para muitos projetos, mas para motores de maior potência, pode ser necessário recorrer a drivers mais robustos. Assim, o L298 continua a ser uma escolha popular devido ao seu custo acessível, facilidade de uso e versatilidade em uma variedade de aplicações, apesar das limitações relacionadas à eficiência e capacidade de corrente.
+
+\section{Desenvolvimento do Controle}
+
+A implementação do controle do robô envolveu a integração de diferentes hardwares de controle e linguagens de programação para garantir a coordenação eficiente dos componentes e a precisão dos movimentos. O sistema central de processamento é baseado em uma Raspberry Pi 5, que funciona como unidade de controle principal, e um Arduino Mega, que age como controlador intermediário, realizando a interface entre os drivers de motores e a Raspberry Pi.
+\clearpage
+
+A Raspberry Pi 5 é responsável por processar os dados e executar os algoritmos de controle mais complexos. Ela se comunica com o Arduino Mega via interface serial, utilizando a comunicação UART, o que assegura baixa latência na troca de informações entre os dois dispositivos. A Raspberry Pi juntamamente com o \textit{Robot Operating System} (ROS), que permite a comunicação entre os diferentes nós do sistema, possibilitando que a Raspberry Pi controle a movimentação e a execução das tarefas através de comandos enviados ao Arduino Mega. A Figura \ref{rasp} ilustra a implementação do controle, realizada no Laboratório de Robótica Avançada (LARA) da UTFPR, onde foram desenvolvidos e testados os primeiros algoritmos de interação entre os dispositivos.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Imagens/rasp.jpg}
+    \caption{Implementação do controle. Fonte: Autor}
+    \label{rasp}
+\end{figure}
+
+O \textit{Atmega 2560} é utilizado devido à sua capacidade de lidar com múltiplos sinais simultaneamente, essencial para o controle de vários atuadores. O microcontrolador do \textit{Atmega 2560} interpreta os comandos recebidos da Raspberry Pi e converte-os em sinais específicos para os drivers de motores, permitindo o controle preciso dos atuadores do robô. A programação do \textit{Atmega 2560} é realizada utilizando a linguagem C/C++, que é a padrão para a plataforma.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Imagens/atmega.jpg}
+    \caption{ATmega 2560. Fonte: Autor}
+    \label{atmega}
+\end{figure}
+
+
+O código de controle foi desenvolvido utilizando o ROS na Raspberry Pi, o que permitiu a criação de algoritmos de controle modularizados e a fácil integração de novos componentes. Com o ROS, diferentes nós de controle foram implementados, possibilitando o ajuste dinâmico de parâmetros como velocidade e torque dos motores. Além disso, o ROS oferece a possibilidade de realizar simulações, permitindo ajustes nos algoritmos antes de sua implementação no hardware real, o que minimiza o risco de falhas durante as operações no ambiente físico.
+
+\section{Simulações no CoppeliaSim}
+
+O \textit{CoppeliaSim}, anteriormente conhecido como V-REP, é uma plataforma de simulação de robôs, projetada para a criação de ambientes virtuais e a simulação de sistemas robóticos. Ele oferece uma ampla gama de funcionalidades que permitem simular desde robôs manipuladores até veículos móveis e drones.
+
+Uma das principais características do \textit{CoppeliaSim} é a sua flexibilidade e a capacidade de integração com diversos sistemas de controle, como o \textit{Robot Operating System (ROS)}. Essa integração permite que algoritmos de controle desenvolvidos no ROS sejam testados e validados no ambiente simulado antes de sua implementação no hardware real, o que reduz o risco de falhas e otimiza o processo de desenvolvimento. Além disso, o \textit{CoppeliaSim} suporta múltiplas linguagens de programação, incluindo Lua, Python e C++, o que facilita a adaptação da plataforma a diferentes necessidades de pesquisa e desenvolvimento.
+
+Devido a essas capacidades, o \textit{CoppeliaSim} tem sido amplamente utilizado tanto em ambientes acadêmicos quanto industriais. Neste contexto, realizamos as simulações do \textbf{PTLIR} (Power Transmission Lines Inspection Robot) no \textit{CoppeliaSim} para testar e otimizar os algoritmos de controle antes de sua implementação no hardware real, conforme ilustrado no fluxograma da Figura \ref{sim1}.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Imagens/sim1.jpg}
+    \caption{Fluxograma de etapas de desvio de obstáculo. Fonte: Autor}
+    \label{sim1}
+\end{figure}
+
+As simulações do \textbf{PTLIR} no CoppeliaSim foram configuradas para replicar condições reais encontradas em torres de transmissão de alta tensão. Isso incluiu a presença de obstáculos estruturais, como amortecedores de vibração e braçadeiras de suspensão, a simulação permitiu avaliar a capacidade do robô de contornar obstáculos, sua adaptação a variações de carga e sua eficácia na realização de tarefas autônomas, como a inspeção de componentes de torres.
+
+Durante os testes realizados, o robô mostrou um bom desempenho, com uma taxa de sucesso de 89\% ao navegar por obstáculos complexos. Além disso, a velocidade média do robô foi de 0,3 m/s em trechos com interferências externas. Esse desempenho validou a eficácia do \textbf{PTLIR} para atuar em ambientes reais.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Imagens/sim2.jpg}
+    \caption{Etapas da Simulação. Fonte: Autor}
+    \label{sim2}
+\end{figure}
+
+No entanto, algumas limitações foram identificadas durante as simulações. A sincronização dos motores, por exemplo, apresentou falhas em 12\% dos casos, especialmente em curvas fechadas, devido ao atraso nos comandos enviados via \textit{Robot Operating System} (ROS). Outro ponto crítico foi o desgaste das polias motorizadas, que aumentou o risco de falha mecânica após aproximadamente 20 ciclos de operação.
+
+Esses resultados destacaram a robustez do \textbf{PTLIR} em ambientes desafiadores, mas também apontaram áreas que necessitam de aprimoramento, como a redução de atrasos de controle e o aumento da durabilidade dos componentes móveis. As simulações no CoppeliaSim demonstraram o potencial do \textbf{PTLIR} como uma ferramenta promissora para inspeção de linhas de transmissão, sendo essencial para a análise e desenvolvimento de novas tecnologias aplicadas à automação e ao monitoramento de infraestrutura crítica.
+
+
+
+\section{Conclusão}
+
+Neste capítulo, foi apresentada a concepção, desenvolvimento e integração dos sistemas mecânicos e eletrônicos do protótipo robótico para inspeção de linhas de transmissão. O projeto priorizou uma arquitetura modular e adaptável, utilizando perfis extrudados de alumínio e componentes fabricados por manufatura aditiva, o que proporcionou agilidade no processo de ajustes e otimizações.
+
+A montagem dos sistemas de locomoção e acoplamento foi conduzida de forma a garantir robustez estrutural e precisão nos movimentos, aspectos fundamentais para a operação em ambientes suspensos. Destacou-se também a flexibilidade do projeto na acomodação de diferentes modelos de motores, o que permitiu avaliar alternativas de torque e desempenho para a aplicação.
+
+Os diagramas de planejamento e montagem apresentados neste capítulo evidenciaram a metodologia sistemática adotada ao longo do desenvolvimento. A construção do protótipo, mesmo focada na validação mecânica da topologia, forneceu subsídios importantes para o entendimento dos desafios práticos da operação sobre linhas de transmissão.
+
+A próxima etapa do trabalho consistirá na realização dos testes experimentais e simulações para avaliação da estabilidade, da capacidade de transposição de obstáculos e da viabilidade da estrutura desenvolvida para aplicações futuras.

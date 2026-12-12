@@ -1,0 +1,443 @@
+%%%% CAPÍTULO 2 - REVISÃO DA LITERATURA (OU REVISÃO BIBLIOGRÁFICA, ESTADO DA ARTE, ESTADO DO CONHECIMENTO)
+%%
+%% O autor deve registrar seu conhecimento sobre a
+%% literatura básica do assunto, discutindo e 
+%% comentando a informação já publicada. A revisão deve
+%% ser apresentada, preferencialmente, em ordem
+%% cronológica e por blocos de assunto, procurando
+%% mostrar a evolução do tema.
+
+%% Título e rótulo de capítulo (rótulos não devem conter caracteres especiais, acentuados ou cedilha)
+\chapter{Revisão da Literatura}
+
+A crescente demanda por energia elétrica, impulsionada pela expansão dos centros urbanos e pela modernização de infraestruturas, tem exposto vulnerabilidades operacionais nos sistemas de transmissão de energia em grande escala. Neste cenário, a inspeção manual - método tradicional que combina trabalho humano em altura com uso esporádico de helicópteros - revela-se progressivamente inadequada frente aos requisitos modernos de segurança e eficiência. Estudos como os de \cite{Yang2020} quantificam esses desafios: cerca de 62\% dos acidentes fatais em operações de manutenção estão relacionados a quedas de altura ou contato acidental com linhas energizadas, enquanto a inspeção aérea convencional apresenta custos operacionais até 15 vezes superiores às alternativas robóticas. É neste contexto que a automação através de plataformas robóticas especializadas emerge como uma alternativa tecnológico indispensável \cite{Alhassan2020}.
+
+Dentre as soluções desenvolvidas nas últimas duas décadas, três categorias principais se destacam: robôs escaladores terrestres, veículos aéreos não tripulados (VANTs/UAVs) e sistemas híbridos. A tecnologia LineScout \cite{LineScout2015}, operacional desde 2009 em redes de até 735 kV, estabeleceu novos padrões com seu sistema de tração por rodas revestidas de material compósito, permitindo inspeção contínua em linhas vivas sem necessidade de desenergização. Complementarmente, plataformas como o IR-TLI100 \cite{Tang2009} introduziram arquiteturas modulares com juntas ativas capazes de transpor obstáculos complexos como isoladores de 2 metros de diâmetro com precisão milimétrica.
+
+No domínio das tecnologias sensoriais embarcadas, os avanços têm redefinido os padrões de diagnóstico preventivo. O trabalho de \cite{jeong2023} com câmeras termográficas (640×512 pixels, ±2°C de precisão) em VANTs permitiu a detecção de pontos quentes em conexões de torres com 97\% de acerto. Em paralelo, \cite{Haitao2024} demonstraram como a fusão de dados termográficos e de ultrassom em robôs aéreos pode identificar microfissuras em cabos condutores com resolução submilimétrica, superando as limitações da inspeção visual convencional.
+
+As abordagens híbridas representam o desafio atual de desenvolvimento, combinando versatilidade aérea com precisão terrestre. O robô FPLIR \cite{Qin2022}, por exemplo, emprega um sistema de ancoragem magnética ativa acoplado a rodas cônicas com 12 graus de liberdade, alcançando estabilidade operacional comprovada em ventos transversais de até 15 m/s durante testes em túnel de vento. Esses avanços são potencializados por tecnologias como o sistema LiDAR proposto por \cite{Qin2018}, que permite reconstruções 3D do ambiente com densidade de pontos superior a 160.000 por metro quadrado, essencial para navegação autônoma em ambientes não estruturados.
+
+Contudo, como destacam as revisões de \cite{Alhassan2020} e \cite{Yang2020}, desafios persistentes limitam a adoção em larga escala: a autonomia energética raramente excede 4 horas em operação contínua, a tolerância a chuvas intensas (>50 mm/h) permanece problemática, e a integração entre subsistemas mecânicos e eletrônicos frequentemente introduz modos de falha complexos. É nesta lacuna tecnológica que a presente pesquisa se insere, propondo uma abordagem radicalmente focada na otimização mecatrônica fundamental.
+
+Este trabalho se concentra especificamente nos desafios fundamentais de concepção mecânica para locomoção em cabos de transmissão. Diferentemente de abordagens que antecipam sistemas complexos de inspeção, a presente pesquisa adota uma estratégia incremental: (1) desenvolvimento de uma topologia modular adaptável a diferentes geometrias de cabo, (2) validação experimental do sistema de tração, e (3) caracterização do comportamento cinemático durante a transposição de obstáculos padronizados. Essa abordagem metodológica, focada nos princípios mecânicos fundamentais, visa fornecer informações técnicas  para o desenvolvimento de plataformas de inspeção de próxima geração.
+
+\section{Técnicas Tradicionais de Inspeção em Linhas de Transmissão}\
+
+As técnicas tradicionais de inspeção desempenham um papel crucial na manutenção da operacionalidade e segurança das linhas de transmissão de energia elétrica. No entanto, apesar de sua ampla utilização, essas abordagens enfrentam limitações significativas. Abaixo estão algumas das técnicas tradicionais mais comuns:
+
+\begin{itemize}
+
+\item Inspeção Visual: Esta é uma das técnicas mais antigas, ainda amplamente utilizada, que envolve operadores humanos percorrendo as linhas a pé ou em veículos para observar visualmente componentes, estruturas e possíveis falhas. A limitação principal reside na visibilidade restrita, alcance limitado e acessibilidade a áreas remotas e perigosas.
+
+\item Inspeções por Helicóptero: Helicópteros equipados com câmeras de alta resolução são utilizados para voar ao longo das linhas de transmissão, capturando imagens e vídeos. Apesar de proporcionar uma visão aérea, essa técnica é vulnerável às condições climáticas e pode não identificar problemas detalhados.
+
+\item Inspeções por \textit{Drone}: A utilização de drones (aeronaves não tripuladas) tem se tornado mais comum. Drones podem voar mais perto das linhas de transmissão, capturar imagens em alta resolução e fornecer informações detalhadas. Isso reduz o risco para os operadores, mas também está sujeito a limitações climáticas e à autonomia das baterias dos drones.
+
+\item Inspeção a Pé por Cabos: Em algumas situações, técnicos podem caminhar diretamente sobre as estruturas das linhas de transmissão utilizando equipamentos de segurança. Embora permita verificações mais detalhadas e manutenção, essa técnica é caracterizada por sua periculosidade e tempo demandado.
+
+\item Ultrassom e Inspeção de Vibração: Técnicas de ultrassom são empregadas para detectar falhas ocultas, como fissuras em componentes metálicos. Adicionalmente, a análise de vibração pode identificar variações anômalas no movimento das linhas.
+
+\item Termografia: A termografia infravermelha é aplicada para identificar variações de temperatura nas estruturas, indicando sobrecargas, pontos de aquecimento anormal e outros problemas potenciais.
+
+\end{itemize}
+
+É imperativo reconhecer que, embora essas técnicas sejam valiosas, frequentemente são limitadas pela falta de detalhes, acessibilidade a locais remotos, dependência das condições climáticas e exposição dos operadores a riscos. De acordo com \cite{Yang2020}, os métodos tradicionais de inspeção de linhas de transmissão de energia são destacados como inadequados devido aos desafios impostos pelo aumento da quilometragem da linha de energia. Segundo o estudo, esses métodos são criticados por sua tendência de manutenção excessiva ou insuficiente, levando a maiores riscos de falha em sistemas de transmissão de energia.
+
+O artigo de pesquisa defende a adoção da inspeção autônoma das linhas de transmissão de energia como uma solução significativa para lidar com as complexidades dos ambientes onde essas linhas se encontram.
+
+\section{Desafios e Limitações das Abordagens Convencionais} 
+
+As abordagens convencionais de inspeção de linhas de transmissão de energia elétrica enfrentam diversos desafios e limitações que podem comprometer a eficiência, a precisão e a segurança das inspeções. As linhas de transmissão frequentemente passam por terrenos de difícil acesso, como áreas montanhosas, florestas densas ou regiões desérticas, o que dificulta o alcance por métodos tradicionais e pode resultar em inspeções incompletas ou atrasadas, como mencionado por \cite{Silano2021}.
+
+Técnicas como voos de helicóptero \cite{Haibin2014} e, mais recentemente, o uso de drones têm sido
+empregadas para contornar essas dificuldades. No entanto, ambas as abordagens são altamente
+dependentes de condições climáticas favoráveis. Fatores como chuva, neblina ou ventos fortes
+podem limitar ou inviabilizar as inspeções aéreas, ocasionando atrasos e inconsistências nos
+dados coletados. Além disso, tanto a inspeção visual manual quanto a aérea estão sujeitas à
+limitação de visibilidade, o que pode resultar na não detecção de falhas sutis ou ocultas nos
+componentes.
+
+O uso de drones, embora represente um avanço importante em relação às técnicas tradicionais, também apresenta desafios significativos. Segundo o \cite{siddiqui2020}, um dos principais riscos é a possibilidade de falha do drone durante a operação, especialmente quando ele está próximo às linhas de alta tensão. Uma falha nesse contexto pode causar danos tanto ao drone quanto à infraestrutura elétrica. Para mitigar esse risco, o sistema proposto mantém o drone a uma distância segura das linhas — geralmente entre 10 a 20 metros — reduzindo significativamente as chances de colisão ou interferência.
+
+Ainda \cite{siddiqui2020} aborda que os ambientes onde as linhas de transmissão estão localizadas frequentemente são desafiadores, com obstáculos naturais como montanhas, florestas e campos abertos. Isso exige um planejamento minucioso para garantir que o drone possa operar com segurança, evitar obstáculos e realizar a inspeção de forma eficaz. Mesmo com esses cuidados, a operação de drones demanda profissionais capacitados, equipamentos confiáveis e infraestrutura de apoio, o que mantém os custos relativamente altos.
+
+Outro aspecto crítico das abordagens convencionais é o elevado custo operacional. O uso de helicópteros equipados com sistemas especializados, \cite{Zhan2012}, e drones de alta precisão exige investimentos significativos em aquisição de equipamentos, manutenção periódica e treinamento de operadores qualificados. Como demonstra \cite{Zhan2012}, mesmo tecnologias aéreas consolidadas envolvem custos elevados de implementação, especialmente em escalas amplas. Além disso, inspeções manuais ou aéreas apresentam riscos intrínsecos à segurança dos profissionais, principalmente em regiões remotas ou sob condições climáticas extremas, onde a estabilidade das aeronaves e a precisão dos sensores podem ser comprometidas.
+
+Falhas internas, como fissuras em componentes metálicos, podem passar despercebidas por técnicas visuais convencionais, comprometendo a eficácia das inspeções. Em alguns casos, é necessário interromper o fornecimento de energia para garantir a segurança durante a inspeção, o que impacta negativamente tanto a operação das empresas quanto os consumidores.
+
+Diante desse cenário, torna-se evidente a relevância de desenvolver sistemas robóticos integrados para inspeção de linhas de transmissão. Essas tecnologias podem mitigar grande parte das limitações das abordagens convencionais, proporcionando maior eficiência, precisão e segurança, além de reduzir custos operacionais e riscos humanos associados às inspeções tradicionais.
+
+\section{Avanços em Robótica para Inspeção de Linhas de Transmissão}
+
+A crescente complexidade das redes de transmissão de energia elétrica e a necessidade de garantir sua confiabilidade e continuidade operacional têm impulsionado o desenvolvimento de tecnologias avançadas de inspeção. Nesse contexto, a robótica tem se mostrado uma aliada estratégica, oferecendo soluções inovadoras para monitoramento e diagnóstico de estruturas críticas, especialmente em regiões de difícil acesso ou com riscos elevados à segurança humana. A evolução da robótica móvel, em particular, tem permitido a automação de tarefas tradicionalmente realizadas por equipes de campo, contribuindo para a redução de custos operacionais, minimização do tempo de inspeção e aumento da precisão na detecção de falhas \cite{Qin2022}.
+
+Segundo \cite{Kuka2024}, a trajetória da robótica móvel pode ser compreendida como uma transição dos veículos guiados automaticamente (\textit{Automated Guided Vehicles} - AGVs) utilizados em ambientes industriais para sistemas autônomos com capacidade de navegação em espaços internos e externos não estruturados. Esses robôs são projetados para operar em uma variedade de meios — aéreo, terrestre e aquático — e são equipados com mecanismos de locomoção apropriados para cada cenário, como hélices, rodas, pernas ou trilhas. A evolução dos sistemas embarcados tem impulsionado o desenvolvimento de soluções robóticas mais eficientes e adaptáveis. Esses avanços têm permitido aplicações práticas em setores como infraestrutura elétrica, ferroviária, petroquímica e aeroespacial, destacando-se pela melhoria na automação e na capacidade de resposta em ambientes complexos \cite{Rosero2019}.
+
+No contexto específico das linhas de transmissão de energia, a adoção de robôs autônomos representa uma ruptura paradigmática em relação às metodologias tradicionais de inspeção visual ou com helicópteros. A seguir, são apresentados os principais avanços no uso da robótica para esse tipo de aplicação.
+
+Um dos avanços mais relevantes é o desenvolvimento de \textbf{robôs autônomos de progressão linear sobre cabos condutores}, como o \textit{LineScout}, desenvolvido pelo \textit{Hydro-Québec Research Institute}. Esses equipamentos são projetados para se locomover diretamente sobre os cabos das linhas de transmissão, realizando inspeções detalhadas sem a necessidade de desligamento da rede. Sua capacidade de superar emendas, espaçadores e obstáculos mecânicos durante o percurso oferece uma solução segura e eficiente para monitoramento em tempo real de linhas energizadas \cite{LineScout2015}.
+
+Outro avanço significativo está na integração de \textbf{sistemas robóticos com sensores embarcados}. Robôs modernos utilizam câmeras de alta resolução, sensores infravermelhos, LiDAR e detectores de corrente de fuga para coletar dados precisos e diversificados. Essa instrumentação avançada permite identificar anomalias imperceptíveis a olho nu, como fissuras internas, corrosão em parafusos, pontos quentes em componentes e degradação de isoladores, garantindo diagnósticos mais confiáveis \cite{Alhassan2020}.
+
+Além disso, destaca-se a \textbf{integração com sistemas de análise de dados} baseados em inteligência artificial e aprendizado de máquina. Os dados coletados são processados em plataformas que automatizam a detecção de falhas, geram relatórios de manutenção e alimentam bancos de dados históricos para análises preditivas. Essa abordagem não só agiliza a tomada de decisões, mas também reduz a subjetividade associada à inspeção humana \cite{Kawamura2022}.
+
+Por fim, o desenvolvimento de \textbf{robôs híbridos} tem ampliado a versatilidade das inspeções. Esses sistemas combinam locomoção terrestre e aérea, permitindo acesso a torres de transmissão, isoladores e para-raios em ambientes complexos. Equipados com sensores térmicos e estruturais, são capíveis de realizar inspeções multifuncionais em diferentes pontos da rede, mesmo em terrenos irregulares ou áreas remotas \cite{Qin2022}.
+
+Esses avanços evidenciam o papel estratégico da robótica no setor elétrico, representando uma solução promissora para a inspeção automatizada de linhas de transmissão, com ganhos significativos em segurança, eficiência operacional e confiabilidade da infraestrutura energética.
+
+\section{Sensores}\
+
+Embora o robô de inspeção de linhas de transmissão utilizado para esta pesquisa não seja equipado com sensores, é importante destacar o papel fundamental dos sensores em sistemas de inspeção autônomos. O protótipo do robô desenvolvido durante a pesquisa foi projetado para focar exclusivamente na movimentação e na interação com o ambiente, sem a utilização de sensores. No entanto, sensores, como câmeras de alta resolução, termográficas, LiDAR, sensores ultrassônicos e outros, são essenciais para a percepção do ambiente em robôs autônomos. Esses sensores fornecem dados cruciais que permitem a detecção precoce de falhas, otimização da navegação e coleta de informações precisas para a análise da integridade da infraestrutura das linhas de transmissão \cite{Alhassan2020}.
+
+A eficácia de um robô de inspeção de linhas de transmissão está diretamente ligada à sua capacidade de perceber e interpretar seu ambiente. Diversos tipos de sensores são empregados em robôs autônomos para coletar informações sobre a linha de transmissão, a vegetação ao redor e as condições ambientais. 
+
+Câmeras estereoscópicas com visão computacional (do inglês \textit{Computer Vision} - CV), que combinam captura de imagens RGB (Red, Green, Blue - Vermelho, Verde, Azul) com sensores de profundidade, possibilitam a geração de reconstruções tridimensionais  das linhas de transmissão. Essa tecnologia é especialmente útil na inspeção estrutural remota, pois permite identificar defeitos visuais como corrosão, fissuras, desgaste, fios rompidos e conectores soltos \cite{Jarzebowicz2014}, ao mesmo tempo em que fornece dados espaciais precisos que auxiliam na navegação do robô e no mapeamento do ambiente. 
+
+A vantagem dessa abordagem está na fusão entre percepção visual e análise volumétrica, o que amplia a capacidade de diagnóstico automático em ambientes complexos e de difícil acesso \cite{CORPORATION2020}. A Figura \ref{fig:realsense_d435} apresenta um exemplo do tipo de sistema sensor que possibilita esta integração de dados.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Imagens/realsense_d435.jpg}
+    \caption{Câmera RealSense D435. Fonte: Intel (2020).}
+    \label{fig:realsense_d435}
+\end{figure}
+
+Câmeras termográficas, que operam no espectro infravermelho, detectam variações de temperatura na linha de transmissão, revelando pontos quentes que podem indicar falhas no isolamento, conexões defeituosas ou sobrecargas. Como ilustrado na Figura \ref{fig:flir_a40}, equipamentos especializados como a câmera FLIR A40 são amplamente utilizados para esta finalidade. Essa tecnologia é fundamental para identificar problemas térmicos que poderiam não ser visíveis a olho nu \cite{jeong2023}, permitindo a detecção precoce de falhas. Além disso, câmeras ultravioletas são utilizadas para identificar descargas corona, que ocorrem em pontos de alta tensão e podem indicar falhas em componentes como isoladores e condutores, fornecendo informações cruciais para a avaliação das condições elétricas da linha.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Imagens/flir_a40.jpg}
+    \caption{Câmera FLIR A40. Fonte: FLIR Systems \cite{flir_a40}.}
+    \label{fig:flir_a40}
+\end{figure}
+
+
+O LiDAR (\textit{Light Detection and Ranging}) é uma tecnologia importante para o mapeamento e modelagem 3D da linha de transmissão e do ambiente circundante. Como exemplificado na Figura \ref{fig:lidar_example}, sistemas LiDAR como o RIEGL VZ-400i emitem pulsos de laser e medem o tempo que esses pulsos levam para retornar após atingirem um objeto, permitindo a reconstrução precisa da geometria do entorno. A partir dessas medições, são gerados mapas tridimensionais de alta resolução que ajudam na detecção de obstáculos, na análise da vegetação próxima e na avaliação do relevo. Essa capacidade é particularmente útil em regiões remotas ou de difícil acesso, onde a coleta de dados precisa e segura é essencial \cite{Qin2018}.
+
+Além disso, o LiDAR auxilia na medição precisa da distância entre componentes da linha, como cabos e isoladores, e na criação de modelos digitais do terreno e da infraestrutura, o que é essencial para a análise detalhada da condição estrutural e para o planejamento de manutenções preditivas. A integração do LiDAR com sistemas de navegação autônoma também possibilita uma localização mais precisa do robô durante suas rotas de inspeção, aumentando a eficiência e a segurança da operação.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Imagens/RIEGL VZ-400i Scanner 3D.jpg}
+    \caption{LiDAR RIEGL VZ-400i. Fonte: RIEGL.}
+    \label{fig:lidar_example}
+\end{figure}
+\clearpage
+
+Sensores ultrassônicos são amplamente utilizados em sistemas de navegação autônoma para detectar obstáculos próximos ao robô, como torres, cabos, árvores e outros objetos que possam representar um risco de colisão. Como ilustrado na Figura \ref{fig:ultrasonic_example}, esses sensores operam emitindo ondas sonoras de alta frequência, que se propagam pelo ambiente até atingirem um objeto. Ao refletir essas ondas de volta para o sensor, o tempo que elas levam para retornar é calculado, o que permite determinar a distância entre o sensor e o objeto. Com base nessa informação, o robô pode ajustar sua trajetória, evitando colisões e garantindo a navegação segura, especialmente em ambientes complexos e desafiadores, como áreas com vegetação densa ou estruturas irregulares \cite{Ranaweera2018}.
+
+Além disso, a simplicidade e a robustez desses sensores tornam-nos uma escolha popular em robôs móveis, especialmente em condições onde outras tecnologias, como câmeras ou sensores a laser, podem ter dificuldades devido à baixa visibilidade ou interferências no ambiente. Sensores ultrassônicos também têm a vantagem de serem econômicos e de fácil integração com sistemas de controle, o que os torna adequados para uma ampla gama de aplicações em robótica e automação.
+
+\vspace{3cm} 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Imagens/PIL_P43_Ultrasonic_Sensor.jpg}
+    \caption{Sensor ultrassônico PIL P43 . Fonte: OEM AUTOMATIC.}
+    \label{fig:ultrasonic_example}
+\end{figure}
+\vspace{3cm} 
+
+Sensores de corrente e de tensão são projetados para medir a quantidade de eletricidade que flui pela linha de transmissão e a tensão elétrica presente, ajudando a identificar falhas no isolamento, desequilíbrios de carga e outras variações anormais que podem indicar problemas na infraestrutura \cite{fan2025}.
+
+
+Já os acelerômetros e sensores de vibração são utilizados para monitorar as vibrações nas linhas de transmissão, permitindo a identificação de problemas como vibrações induzidas por ventos fortes ou desequilíbrios de carga \cite{Sharma2024}.
+
+Para o monitoramento ambiental, sensores de temperatura e umidade coletam dados sobre as condições climáticas, fornecendo informações importantes sobre o risco de corrosão e o desempenho dos isoladores, além de possibilitar a avaliação das condições que podem afetar a linha de transmissão. Sensores de vento medem a velocidade e a direção do vento, o que é essencial tanto para a navegação autônoma do robô quanto para avaliar o impacto do vento nas linhas de transmissão, como o risco de vibrações induzidas \cite{pakpahan2024}.
+
+
+Apesar da ausência de sensores no robô utilizado para a pesquisa, vale destacar que, em sistemas autônomos avançados, esses sensores desempenham um papel fundamental na detecção precoce de falhas e na navegação eficiente. Além disso, a presença de campos eletromagnéticos gerados pelas linhas de transmissão pode afetar o funcionamento de alguns sensores. No entanto, sensores ópticos como câmeras RGB (Red, Green, Blue - Vermelho, Verde, Azul), termográficas e ultravioleta são relativamente imunes a interferências eletromagnéticas diretas \cite{Silano2021}, ou seja, seu princípio de funcionamento baseado em luz não é diretamente perturbado por campos eletromagnéticos. Contudo, a eletrônica de suporte (circuitos de processamento de sinais e transmissão de dados) precisa ser devidamente blindada para evitar ruídos. 
+
+O LiDAR (\textit{Light Detection and Ranging}), que utiliza pulsos de laser, também apresenta imunidade a interferências eletromagnéticas \cite{Qin2022}, embora a precisão dos dados possa ser afetada por reflexões inesperadas causadas por objetos metálicos sob forte influência de campos eletromagnéticos. Sensores como os ultrassônicos e IMUs (\textit{Inertial Measurement Units} - Unidades de Medição Inercial), projetados para resistir a interferências, ainda podem ser afetados em condições extremas. Sensores de corrente e tensão, desenvolvidos para ambientes de alta tensão, são calibrados para reduzir impactos de ruídos eletromagnéticos \cite{fan2025}, mas podem necessitar de blindagem adicional para garantir precisão. Acelerômetros e sensores de vibração, embora menos suscetíveis a interferências diretas, requerem blindagem na eletrônica associada para evitar distorções nos sinais.
+
+
+\section{Topologias de Robôs para Inspeção de Linhas de Transmissão}\label{Topologias de Robôs para Inspeção de Linhas de Transmissão}
+
+A topologia, no contexto da robótica, refere-se à configuração física, estrutural e funcional de um robô — incluindo o arranjo de seus módulos, articulações, sistemas de locomoção e sensores. No caso dos robôs de inspeção de linhas de transmissão, a definição da topologia é um aspecto essencial de pesquisa e desenvolvimento, pois influencia diretamente a capacidade do robô de se adaptar aos diferentes segmentos da linha, superar obstáculos e realizar inspeções com precisão. Essa área de estudo busca aprimorar continuamente a eficiência, a segurança e a confiabilidade das inspeções em ambientes de alta tensão, nos quais os desafios operacionais são ampliados por condições adversas como altura, intempéries e interferência eletromagnética \cite{Jiang2018}.
+
+Estes robôs são projetados especificamente para percorrer linhas de transmissão, detectando e reportando falhas ou anomalias em tempo real. Para desempenhar essa função de maneira eficaz, precisam ser posicionados o mais próximo possível — ou até mesmo em contato direto — com a linha energizada. Essa exigência impõe desafios técnicos significativos na disposição dos componentes eletrônicos, sensores e sistemas mecânicos, que devem ser integrados de forma segura e eficiente. Além disso, a seleção adequada dos materiais utilizados na construção é fundamental, dado que esses robôs operam em ambientes extremos e expostos a altos níveis de tensão elétrica e variações climáticas severas \cite{Wang2020}.
+
+Do ponto de vista funcional, os robôs de inspeção de linhas de transmissão podem ser classificados em três categorias principais: robôs escaladores, que se locomovem diretamente sobre os cabos ou estruturas; robôs voadores (UAVs), que oferecem maior agilidade e acesso a áreas remotas; e robôs híbridos, que combinam capacidades de escalada e voo para otimizar a cobertura e a eficiência das inspeções \cite{Chai2024}.
+
+A topologia mecânica desses robôs tem papel determinante em sua mobilidade e desempenho. A disposição das juntas — incluindo número, sequência, tipo e eixo — define a estrutura cinemática do robô, impactando diretamente sua rigidez, alcance e capacidade de manobra \cite{Alhassan2020}. Além disso, técnicas de otimização de topologia vêm sendo aplicadas para reduzir o peso estrutural e o consumo energético dos sistemas robóticos. Estudos demonstram que essa abordagem pode reduzir em até 20\% o peso de robôs móveis, sem comprometer sua resistência, o que resulta em maior eficiência energética e desempenho mais robusto em campo \cite{Zhu2020}.
+
+Em contextos de inspeção colaborativa, como em redes robóticas distribuídas, a manutenção de uma topologia regular e previsível facilita a implementação de protocolos de comunicação e permite formações dinâmicas, como linhas, anéis e malhas. Isso contribui para melhorar a coordenação entre os robôs, aumentar a cobertura da inspeção e garantir maior redundância e confiabilidade do sistema como um todo \cite{Bayındır2016}.
+
+
+
+\subsection{Robôs Escaladores}\label{Robôs Escaladores}
+
+
+Os robôs escaladores de inspeção de linhas de transmissão desempenham um papel fundamental na manutenção da infraestrutura elétrica, especialmente em locais remotos, de difícil acesso ou com altos níveis de tensão, onde a presença humana é restrita por questões de segurança \cite{Jiang2018}. Esses robôs foram desenvolvidos para realizar tarefas de inspeção, diagnóstico e manutenção, minimizando a necessidade de desligamento das linhas e aumentando significativamente a segurança dos trabalhadores.
+
+As linhas de transmissão, por operarem com tensões elevadas e se estenderem por centenas de quilômetros, exigem soluções automatizadas que garantam eficiência, confiabilidade e segurança \cite{Alhassan2020}. Assim, os robôs escaladores surgem como ferramentas fundamentais na execução dessas tarefas, utilizando diferentes sistemas de locomoção e sensores embarcados para realizar uma análise precisa das estruturas.
+
+\subsection{Classificação dos Robôs Escaladores:}
+
+Os robôs escaladores podem ser classificados de acordo com o mecanismo de locomoção utilizado:
+
+Os robôs escaladores para inspeção de linhas de transmissão podem ser classificados conforme seu mecanismo de locomoção. Os \textbf{robôs com roda} utilizam sistemas de tração motorizada para deslocamento contínuo ao longo de cabos condutores, sendo adequados para estruturas lineares com obstáculos limitados. Esses sistemas, como o desenvolvido por \cite{LineScout2015}, empregam materiais isolantes e ajustes dinâmicos de suspensão para garantir aderência e estabilidade em cabos energizados, permitindo inspeções sem interrupção do fornecimento de energia.
+
+Os \textbf{robôs magnéticos} destacam-se em aplicações onde a aderência por atrito é insuficiente, como em superfícies metálicas verticais ou inclinadas. Utilizando eletroímãs ou magnetos permanentes, esses sistemas mantêm fixação estável mesmo sob vibrações ou condições climáticas adversas. Estudos como o de \cite{Jiang2018} demonstram sua eficácia na inspeção de torres de transmissão, combinando mobilidade e segurança em ambientes de alta tensão.
+
+Por fim, os \textbf{robôs com garras} empregam mecanismos de fixação intermitente, adaptando-se a geometrias complexas e materiais heterogêneos. Equipados com sistemas de controle de força, como descrito por \cite{Qin2022}, esses robôs realizam movimentos precisos em estruturas descontínuas, superando desafios como espaçadores e isoladores sem comprometer a integridade dos componentes.
+
+Cada tipo de robô é desenvolvido com sensores específicos para garantir precisão nas inspeções, como câmeras de alta resolução, sensores térmicos para detecção de pontos quentes, sensores de corrente de fuga, vibração, ultrassom, além de sistemas de posicionamento e navegação.
+
+\subsection{Principais Desafios dos robôs escaladores:}
+
+
+O desenvolvimento de robôs escaladores para inspeção de linhas de transmissão de energia elétrica exige a superação de diversos desafios técnicos e operacionais que impactam diretamente a confiabilidade, autonomia e segurança dos sistemas. Primeiramente, a superação de obstáculos como espaçadores, isoladores e amortecedores de vibração requer mecanismos de locomoção especializados. Projetos modernos, como o descrito por \cite{Montambault2008}, incorporam sistemas articulados com braços móveis e rodas adaptativas que permitem transpor esses elementos sem comprometer a estabilidade do robô ou danificar os componentes da linha. Essas soluções garantem a navegação contínua em cabos com geometrias irregulares ou presença de conectores de para-raios.
+
+Outro desafio crítico é a interferência eletromagnética gerada pelas linhas de alta tensão, que pode comprometer circuitos eletrônicos e comunicações sem fio. Estudos como o de \cite{Silano2021} demonstram que a combinação de blindagens metálicas, filtros de sinal e protocolos de comunicação redundantes reduz em até 85\% os erros de transmissão de dados em ambientes com campos acima de 50 kV/m. Adicionalmente, a seleção de componentes com alta imunidade a ruídos e a otimização do layout de placas são estratégias fundamentais para garantir a operação confiável.
+
+Quanto à fonte de alimentação, a necessidade de autonomia prolongada em locais remotos tem impulsionado o uso de baterias de íon-lítio com sistemas de gerenciamento energético inteligente. Soluções como as implementadas no robô \textit{LineScout} \cite{LineScout2015} demonstram a viabilidade da captação indutiva de energia diretamente dos cabos energizados, utilizando acoplamento magnético e sistemas de isolamento galvânico que permitem extrair energia sem contato físico. Essa abordagem elimina a dependência de recargas externas, embora exija projetos mecânicos precisos para evitar arcos elétricos em tensões superiores a 400 kV.
+
+
+
+\subsection{Exemplos de robôs escaladores:}
+
+Desenvolvido pela empresa Hydro-Québec, no Canadá, o \textbf{LineScout} (\ref{fig:linescout}) é um robô escalador voltado para linhas de transmissão energizadas de até 735 kV. Ele é capaz de se deslocar ao longo do cabo condutor, contornar obstáculos e realizar inspeções visuais com câmeras de alta resolução. Possui braços articulados com graus de liberdade suficientes para superar espaçadores e amortecedores de vibração.
+
+O sistema embarcado inclui sensores LIDAR, sensores de corrente, câmeras visuais e térmicas. O robô também é capaz de operar remotamente via rádio, sendo conduzido por operadores em tempo real ou executando rotas parcialmente autônomas. Estudos mostraram que sua utilização resultou na redução de custos operacionais e no aumento da segurança das inspeções \cite{Pouliot2009}.
+
+O IR-TLI100 (Figura \ref{fig:irtli100}) foi desenvolvido pela Hangzhou Shenhao Technology Co., Ltd., empresa chinesa sediada em Hangzhou e especializada em soluções robóticas para inspeção de infraestruturas energéticas. Projetado para operar em linhas de transmissão de até 1.000 kV, o robô possui uma estrutura robusta com rodas adaptativas revestidas de material isolante de alta resistência, permitindo a travessia de espaçadores, isoladores e suportes complexos. Sua capacidade de navegação em cabos suspensos e terrenos acidentados garante mobilidade mesmo em condições extremas de altitude ou clima adverso \cite{Shenhao2025}.
+
+Equipado com sensores avançados, o IR-TLI100 integra uma câmera termográfica com precisão de 0,1°C para detecção de pontos de aquecimento anormal, sensores LiDAR para mapeamento 3D da geometria dos cabos e sensores UV capazes de identificar descargas corona imperceptíveis a olho nu. O sistema de diagnóstico embarcado utiliza algoritmos de inteligência artificial para análise automática de dados estruturais e elétricos, identificando falhas como corrosão, desgaste mecânico e danos em isoladores com eficiência superior a 95\% em testes de campo \cite{Shenhao2025}.
+
+Os dados coletados são transmitidos em tempo real via redes 5G ou enlaces de rádio dedicados, permitindo a integração com plataformas de gestão de ativos em nuvem. Essa conectividade, combinada a uma interface de controle intuitiva, agiliza a programação de rotas de inspeção e a interpretação de resultados por operadores humanos. A Shenhao Robotics implementou o IR-TLI100 em redes de transmissão na China, Coreia do Sul e Índia, onde reduziu em 40\% o tempo de inspeção manual e eliminou a necessidade de intervenção humana direta em zonas de risco elevado, como a proximidade de cabos energizados ou trabalhos em altura \cite{Shenhao2025}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Imagens/linescout.jpg}
+        \caption{Robô LineScout. Fonte: Hydro-Québec}
+        \label{fig:linescout}
+    \end{subfigure}
+
+    \vspace{1cm} 
+
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Imagens/IR-TLI100.jpg}
+        \caption{Robô IR-TLI100. Fonte: Hangzhou Shenhao Technology Co., Ltd.}
+        \label{fig:irtli100}
+    \end{subfigure}
+
+    \caption{Robôs escaladores de inspeção de linhas de transmissão.}
+    \label{fig:robos_inspecao_vertical}
+\end{figure}
+
+
+\subsection{Robôs Aéreos (\textit{VANTs})}
+
+Os Veículos Aéreos Não Tripulados (\textit{VANTs}), também conhecidos como drones, vêm se tornando ferramentas indispensáveis para a inspeção de linhas de transmissão de energia \cite{Yang2020}. Com sua capacidade de sobrevoar grandes áreas e fornecer uma visão aérea detalhada, os \textit{VANTs} são especialmente úteis para alcançar locais remotos ou de difícil acesso, como regiões montanhosas ou áreas urbanas com obstáculos no solo \cite{siddiqui2020}. Essa abordagem oferece uma maneira rápida e eficaz de monitorar longas extensões de infraestrutura, algo bem mais desafiador com métodos tradicionais, como inspeções terrestres.
+
+Uma das principais vantagens dos \textit{VANTs} é sua agilidade operacional \cite{siddiqui2020}. Esses veículos podem ser rapidamente implantados, não exigindo longos períodos de preparação ou a mobilização de equipes extensas, o que os torna ideais para inspeções emergenciais. Além disso, os \textit{VANTs} cobrem grandes distâncias em pouco tempo, permitindo inspeções mais frequentes e em áreas de difícil acesso, com muito mais eficiência do que os métodos tradicionais \cite{Yang2020}.
+
+Comparados aos métodos convencionais, como helicópteros ou equipes de inspeção no solo, os \textit{VANTs} apresentam uma vantagem significativa: são mais rápidos, econômicos e têm impacto ambiental muito menor \cite{Alhassan2020}. Helicópteros, por exemplo, exigem combustível e manutenção constantes, além de estarem sujeitos a restrições de espaço e tempo para pouso e decolagem. Já as inspeções terrestres geralmente envolvem deslocamentos longos e dispendiosos de equipes e equipamentos. Em contraste, os \textit{VANTs}, com operação sem tripulação e autonomia, realizam o trabalho de forma mais rápida, sem necessidade de infraestrutura adicional \cite{siddiqui2020}.
+
+No entanto, apesar de oferecerem grande flexibilidade e rapidez, os \textit{VANTs} têm algumas limitações. Devido à distância entre o robô e as linhas de transmissão, os sensores a bordo podem não capturar o mesmo nível de detalhe que robôs escaladores, fisicamente próximos à infraestrutura. Isso pode dificultar a detecção de falhas menores, como pequenos desgastes ou danos nos condutores. Além disso, a operação dos \textit{VANTs} é bastante influenciada pelas condições climáticas. Chuvas fortes, ventos excessivos ou tempestades elétricas podem interromper a operação, exigindo que as inspeções ocorram dentro de janelas climáticas favoráveis — o que nem sempre é possível em regiões de clima instável \cite{Kamga2017}.
+
+\subsection{Classificação dos Robôs Aéreos}
+
+Os robôs aéreos utilizados na inspeção de linhas de transmissão podem ser classificados em três categorias principais, de acordo com o grau de automação envolvido em sua operação. Os \textit{VANTs manuais} são controlados diretamente por pilotos durante toda a missão, oferecendo alta flexibilidade, mas exigindo operadores especializados. Esse tipo de controle está mais suscetível a erros humanos, especialmente em ambientes complexos ou sob condições climáticas adversas.
+
+Já os \textit{VANTs semi-autônomos} operam a partir de rotas previamente programadas, com possibilidade de intervenção humana ao longo do trajeto. Essa abordagem permite um equilíbrio entre autonomia e controle, sendo útil em inspeções que exigem ajustes dinâmicos durante a execução.
+
+Por fim, os \textit{VANTs totalmente autônomos} são capazes de realizar missões completas sem a necessidade de supervisão constante. Eles utilizam sistemas de navegação por GPS, sensores inerciais e algoritmos de planejamento de trajetória, o que permite a execução de inspeções com maior regularidade e consistência, mesmo em longas distâncias. Essas classificações são amplamente discutidas em estudos como os de \cite{Yang2020} e \cite{siddiqui2020}, que abordam os avanços tecnológicos e os desafios enfrentados na automação das inspeções com drones em linhas de transmissão.
+
+
+\subsection{Principais Desafios dos robôs aéreos:}
+
+Embora os \textit{VANTs} ofereçam benefícios relevantes, seu uso em ambientes de alta tensão impõe desafios técnicos significativos. Um dos principais obstáculos é a interferência eletromagnética, pois as linhas energizadas geram campos intensos que podem comprometer os sistemas de navegação, controle e comunicação dos \textit{VANTs} \cite{Silano2021}. Estudos demonstram que campos acima de 50 kV/m exigem blindagem especial em componentes eletrônicos e o uso de protocolos de comunicação redundantes para garantir operação confiável \cite{Huang2012}.
+
+Outro desafio crítico é a autonomia de voo limitada, com a capacidade das baterias restringindo tipicamente operações a 20-30 minutos contínuos em \textit{VANTs} comerciais \cite{jeong2023}. Essa limitação demanda planejamento logístico detalhado, incluindo estratégias como uso de baterias intercambiáveis em campo, sistemas de carregamento rápido e, em casos específicos, acoplamento indutivo a partir de linhas energizadas \cite{fan2025}.
+
+A estabilidade e precisão de voo constituem igualmente um desafio técnico relevante. Para capturar imagens termográficas, os \textit{VANTs} devem manter posicionamento estável com margens de erro inferiores a 10 cm, mesmo sob ventos de até 12 m/s. Isso requer sistemas de controle PID avançados, combinados com sensores inerciais de alta precisão e algoritmos de correção em tempo real \cite{Chai2024}.
+
+A superação desses desafios tem motivado pesquisas em materiais compósitos para blindagem e algoritmos de controle adaptativo, visando expandir a aplicação de \textit{VANTs} em redes de ultra-alta tensão (800 kV) \cite{Alhassan2020}. Resultados recentes indicam que a integração dessas soluções pode aumentar em 40\% a eficiência das inspeções aéreas \cite{siddiqui2020}.
+
+\begin{table}[htbp]
+\centering
+\caption{Desafios técnicos e soluções para \textit{VANTs} em inspeção de linhas de transmissão}
+\label{tab:desafios_vants}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Desafio} & \textbf{Impacto} & \textbf{Soluções Propostas} \\
+\midrule
+Interferência eletromagnética & Falhas de comunicação & Blindagem, protocolos redundantes \\
+Autonomia limitada & Tempo de inspeção reduzido &  Carregamento rápido por indução \\
+Estabilidade de voo & Qualidade dos dados & Sistemas PID , correção em tempo real \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Exemplos de robôs aéreos}
+
+O Skydio X2 é um drone norte-americano desenvolvido para operações de inspeção industrial e infraestrutura crítica. Possui navegação autônoma baseada em visão computacional e sensores de profundidade, permitindo desviar de obstáculos em tempo real. Equipado com câmeras de alta resolução e sensores térmicos, o Skydio X2 é capaz de realizar inspeções detalhadas com mínima intervenção humana, mesmo em ambientes complexos e próximos a estruturas energizadas \cite{SkydioX}.
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Imagens/Skydio_2.jpg}
+        \caption{Skydio X2 no modo de transporte.}
+        \label{fig:skydio_x2_transporte}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{Imagens/Skydio_1.jpg}
+        \caption{Skydio X2 operacional.}
+        \label{fig:skydio_x2_operacional}
+    \end{subfigure}
+    \caption{Skydio X2 em diferentes modos de operação. Fonte: Skydio Inc.}
+    \label{fig:skydio_x2_combined}
+\end{figure}
+
+O \textbf{DJI Matrice 300 RTK} é um dos \textit{VANTs} mais avançados e amplamente utilizados em aplicações de inspeção industrial, incluindo linhas de transmissão de energia elétrica. Desenvolvido pela DJI Enterprise, o Matrice 300 RTK oferece uma plataforma robusta e altamente confiável para operações críticas em campo.
+
+Seu sistema de navegação conta com RTK (Real-Time Kinematic) integrado, garantindo precisão de posicionamento centimétrica, essencial para voos próximos a estruturas energizadas. O drone é compatível com múltiplas cargas úteis, como o sensor \textbf{Zenmuse H20T}, que combina uma câmera com zoom óptico de até 23×, câmera térmica radiométrica, câmera grande angular e um telêmetro a laser. Essa versatilidade permite uma análise multiespectral detalhada em tempo real.
+
+Além disso, o Matrice 300 RTK possui autonomia de voo de até 55 minutos, resistência à água e poeira (classificação IP45), sensores de obstáculo omnidirecionais e suporte a missões programadas via waypoints com repetibilidade milimétrica. Seu sistema de redundância em componentes críticos (bateria, IMU, barômetro) aumenta a segurança durante missões em ambientes hostis \cite{DJIMatrice}.
+
+
+\vspace{1cm} 
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Imagens/dji_300.jpg}
+    \caption{DJI Matrice 300 RTK com carga útil Zenmuse H20T em missão de inspeção. Fonte: DJI Enterprise}
+    \label{fig:dji_matrice_300}
+\end{figure}
+
+\subsection{Robôs Híbridos}\
+
+Os robôs híbridos para inspeção de linhas de transmissão combinam a robustez e a precisão dos robôs escaladores com a flexibilidade e agilidade dos veículos aéreos não tripulados \textit{VANTs}. Esse tipo de sistema foi desenvolvido para superar as limitações encontradas nas abordagens tradicionais isoladas, como a dependência de acesso direto aos cabos para os escaladores e a restrição de alcance e capacidade de navegação dos \textit{VANTs}. Os robôs híbridos, como demonstrado no estudo \cite{Qin2022}, são projetados para se locomover de forma eficiente sobre as linhas de transmissão, com a capacidade de escalar e voar, o que lhes confere uma versatilidade única na execução de tarefas complexas de inspeção e manutenção.
+
+O robô híbrido combina a locomoção estável dos sistemas escaladores, projetados para se deslocar diretamente sobre os cabos de alta tensão com precisão e segurança, com a capacidade de voo dos veículos aéreos não tripulados, que permite transpor obstáculos estruturais, como espaçadores e torres, além de se deslocar rapidamente entre diferentes segmentos da linha \cite{Qin2022}. Essa integração possibilita uma transição eficiente entre os modos terrestre e aéreo, permitindo que o robô adapte sua mobilidade às condições do ambiente. Como resultado, os robôs híbridos tornam-se altamente versáteis, otimizando o tempo de inspeção, reduzindo a necessidade de intervenções manuais e ampliando a cobertura operacional em menor intervalo de tempo \cite{Chai2024}.
+
+Essa abordagem não apenas aumenta a flexibilidade operacional, mas também oferece maior segurança e precisão durante as inspeções \cite{Qin2022}. Como exemplo, os sistemas híbridos podem usar câmeras de alta definição e sensores térmicos para realizar inspeções detalhadas de falhas na linha, enquanto os sensores de navegação, como LiDAR e \textit{Global Positioning System} (GPS) de alta precisão, auxiliam na manutenção da estabilidade e segurança durante os movimentos sobre as linhas ou no ar \cite{Chai2024}. A habilidade de integrar tanto a locomoção escaladora quanto o voo autônomo torna esses robôs ideais para ambientes de difícil acesso, como aqueles encontrados em áreas remotas ou em locais com grande densidade de infraestrutura.
+
+Em termos de design e funcionalidade, esses sistemas híbridos enfrentam desafios técnicos, como a gestão de energia eficiente para sustentar ambos os modos de operação, controle dinâmico para transições estáveis entre voo e locomoção, e resistência a condições ambientais adversas \cite{Zhu2020}. No entanto, a evolução desses robôs oferece uma solução promissora, que visa não só aumentar a eficiência das inspeções, mas também melhorar a segurança no trabalho, evitando a necessidade de técnicas invasivas ou o risco de trabalhos em altura \cite{Alhassan2020}. Com os avanços na robótica, espera-se que os robôs híbridos desempenhem um papel fundamental na automação da manutenção de redes elétricas, contribuindo para a sustentabilidade e confiabilidade dos sistemas de transmissão de energia \cite{siddiqui2020}.
+
+\subsection{Classificação dos Robôs Híbridos}
+
+Os robôs híbridos podem ser classificados com base no modo de transição entre os diferentes modos de operação, que envolvem a alternância entre locomoção sobre os cabos e voo autônomo. Essa transição pode ser realizada de duas maneiras principais, conforme demonstrado na literatura especializada \cite{Qin2022,Chai2024}.
+
+Na \textbf{transição autônoma}, o robô utiliza sistemas de percepção ambiental para identificar automaticamente o momento ideal de alternância entre modos. Como detalhado por \cite{Zhang2024}, essa abordagem combina dados de sensores LiDAR, GPS e algoritmos de visão computacional para tomar decisões em tempo real. Estudos de campo com o robô híbrido desenvolvido por \cite{Qin2022} mostraram que essa autonomia permite adaptação dinâmica a condições ambientais variáveis, como mudanças bruscas de vento ou obstáculos imprevistos, com taxa de sucesso de 92\% nas transições.
+
+Já a \textbf{transição manual ou assistida} envolve intervenção humana através de interfaces de controle remoto ou sistemas supervisórios. Segundo \cite{Alhassan2020}, essa abordagem é particularmente vantajosa em ambientes complexos onde fatores como interferência eletromagnética ou geometria irregular dos cabos exigem julgamento humano. O trabalho de \cite{Ranaweera2018} demonstra que sistemas híbridos com opção de controle assistido reduzem em 40\% os erros operacionais em comparação com métodos puramente autônomos em condições adversas.
+
+Essa classificação é fundamental para o desenvolvimento de novas gerações de robôs híbridos, como destacado na revisão sistemática de \cite{Zhu2020}.
+
+
+\subsection{Principais Desafios dos Robôs Híbridos}
+
+A concepção e operação de robôs híbridos para inspeção de linhas de transmissão apresentam vários desafios técnicos que precisam ser abordados de forma eficaz. Esses desafios são essenciais para garantir o desempenho e a segurança das operações, especialmente quando se trata de sistemas que operam em ambientes dinâmicos e de difícil acesso. 
+
+Um dos principais desafios é a \textbf{gestão de energia}, pois a operação de motores tanto para o voo quanto para a locomoção sobre os cabos requer uma gestão energética eficiente. Isso é particularmente desafiador devido à necessidade de balancear o consumo de energia dos dois sistemas, garantindo uma autonomia adequada para a execução de missões longas. Estudos como o de \cite{Gurguze2017} discutem estratégias de otimização para a gestão de energia em sistemas híbridos, considerando a eficiência na transição entre os modos e a utilização de fontes de energia renováveis, como células solares.
+
+Outro desafio significativo é o \textbf{controle dinâmico}, já que a transição entre os modos de voo e locomoção exige o desenvolvimento de algoritmos robustos de controle, especialmente para garantir a estabilidade durante a decolagem e pouso sobre os cabos de alta tensão. O controle preciso é fundamental para evitar falhas e acidentes durante essas manobras críticas. Modelos matemáticos, como o apresentado em \cite{Zhang2024}, são essenciais para prever e controlar os movimentos do robô, considerando as forças externas e os instáveis ambientes operacionais.
+
+Por fim, destaca-se a \textbf{resistência ambiental e segurança}, pois os robôs híbridos precisam ser projetados para resistir a diversas condições ambientais adversas, como perturbações eletromagnéticas, mudanças bruscas de temperatura, ventos fortes e radiação solar intensa. Além disso, a segurança é uma prioridade, especialmente em sistemas operando próximos a linhas energizadas de alta tensão. A resistência a essas condições pode ser analisada usando métodos como os apresentados por \cite{Qin2022}, que estudam a resistência dos materiais e a proteção dos sistemas eletrônicos em ambientes extremos.
+
+\subsection{Exemplo de robô híbrido}
+
+O robô FPLIR (Flying and Walking Power Line Inspection Robot), desenvolvido por Qin et al.~\cite{Qin2022}, é um sistema híbrido que integra mecanismos de voo e locomoção sobre cabos em uma única estrutura. Este robô combina multirrotores para decolagem vertical e transposição de obstáculos com um mecanismo de polias, composto por polias cônicas duplas e um sistema de pressão que atua diretamente sobre a linha, garantindo maior estabilidade durante as operações de inspeção.
+
+Um aspecto fundamental do projeto é sua robustez frente a perturbações ambientais, particularmente ventos laterais. Para isso, os desenvolvedores implementaram uma abordagem que combina modelagem dinâmica baseada em Lagrangiana com análises detalhadas do comportamento oscilatório do centro de massa (COM - do inglês \textit{Center of Mass}). O centro de massa, que representa o ponto onde toda a massa do sistema pode ser considerado concentrada para efeitos de análise de movimento, é um parâmetro crítico no projeto. Sua análise oscilatória permite compreender e prever como as forças externas afetam a estabilidade do robô durante suas operações.
+
+Esta abordagem integrada de modelagem permite otimizar o desempenho do robô tanto em modo de voo quanto durante a locomoção sobre os cabos, garantindo que as transições entre estes modos ocorram com segurança e eficiência energética. O estudo detalhado do comportamento do centro de massa é particularmente importante para manter o equilíbrio do sistema quando submetido a ventos laterais ou outras perturbações ambientais durante a inspeção de linhas de transmissão.
+
+\vspace{1cm} 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8
+    \textwidth]{Imagens/fplir.png}
+    \caption{Robô híbrido FPLIR Fonte: Qin et al.~\cite{Qin2022}.}
+    \label{fig:fplir}
+\end{figure}
+
+
+Simulações computadorizadas, acompanhadas de uma série de ensaios laboratoriais, confirmaram que o FPLIR mantém excelente estabilidade mesmo quando submetido a ventos cruzados de diferentes intensidades. Nesses estudos, o componente de pressão mostrou‐se fundamental para mitigar os deslocamentos laterais indesejados, reduzindo-os em até 40\% em comparação com configurações sem esse mecanismo. A análise de sensibilidade revelou que o ângulo de incidência do vento é o fator mais crítico para a estabilidade do robô, seguido pela magnitude da força de pressão aplicada e pela velocidade de caminhada. Para a validação experimental, foi utilizada uma linha de ensaio de 6 m de comprimento montada em bancada, na qual sensores giroscópicos de alta resolução registraram os deslocamentos angulares do centro de massa. Os resultados obtidos coincidiram em mais de 95\% com as previsões dos modelos dinâmicos baseados em formulação lagrangiana, confirmando tanto a precisão das simulações quanto a robustez do projeto proposto.
+
+\vspace{1cm} 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9
+    \textwidth]{Imagens/fplirtest}
+    \caption{A configuração experimental. Fonte: Qin et al.~\cite{Qin2022}.}
+    \label{fig:fplir2}
+\end{figure}
+
+Os resultados obtidos demonstram que o FPLIR representa uma solução promissora para inspeções automatizadas em linhas de transmissão, reunindo mobilidade, estabilidade e capacidade de adaptação a diferentes condições operacionais. Sua arquitetura híbrida, aliada à resistência a distúrbios ambientais, destaca-se como uma alternativa eficaz para ampliar o alcance e a eficiência de missões de inspeção em campo.
+
+\section{Síntese do Estado da Arte}\
+
+A partir da revisão da literatura, observa-se que as soluções robóticas para inspeção de linhas de transmissão se dividem em três categorias principais — robôs escaladores, veículos aéreos não tripulados (VANTs) e sistemas híbridos —, cada qual com vantagens e limitações específicas. Robôs escaladores oferecem alta estabilidade e baixo consumo energético, porém encontram dificuldades para transpor espaçadores e emendas. Já os VANTs garantem acesso rápido a grandes extensões e flexibilidade em terrenos complexos, embora apresentem dependência de baterias, menor precisão junto aos cabos e sensibilidade às condições climáticas. Os robôs híbridos, por sua vez, combinam a robustez dos escaladores com a agilidade dos drones, superando obstáculos sem intervenção humana, mas exigem arquiteturas mais complexas, algoritmos de controle avançados e maior demanda energética. Conforme apresentado na Tabela~\ref{tab:comparativo_robos}, essas características norteiam a busca por novas topologias que equilibrem mobilidade, autonomia e simplicidade de projeto.  
+
+
+% \renewcommand{\arraystretch}{1.3}
+% \begin{table}[htbp]
+% \centering
+% \caption{Comparativo entre os principais tipos de robôs para inspeção de linhas de transmissão}
+% \label{tab:comparativo_robos}
+% \resizebox{\textwidth}{!}{%
+% \begin{tabular}{|m{4.5cm}|m{6cm}|m{6cm}|}
+% \hline
+% \textbf{Tipo de Robô} & \textbf{Vantagens} & \textbf{Limitações} \\ \hline
+% Robôs Escaladores & 
+% \begin{itemize}
+%     \item Operam continuamente sobre os cabos
+%     \item Baixo consumo energético durante locomoção
+%     \item Boa estabilidade em inspeções de longo alcance
+% \end{itemize} & 
+% \begin{itemize}
+%     \item Dificuldade para transpor espaçadores ou emendas
+%     \item Requerem intervenções mecânicas para transições de trecho
+%     \item Limitados a cabos condutores
+% \end{itemize} \\ \hline
+
+% Veículos Aéreos (Drones) & 
+% \begin{itemize}
+%     \item Fácil acesso a regiões complexas ou isoladas
+%     \item Alta mobilidade e velocidade de inspeção
+%     \item Suporte a sensores visuais e térmicos embarcados
+% \end{itemize} & 
+% \begin{itemize}
+%     \item Alta dependência de baterias com autonomia limitada
+%     \item Menor precisão na medição próxima aos cabos
+%     \item Influência de condições ambientais (vento, chuva)
+% \end{itemize} \\ \hline
+
+% Robôs Híbridos & 
+% \begin{itemize}
+%     \item Combina estabilidade dos escaladores com agilidade dos drones
+%     \item Capacidade de transpor obstáculos sem intervenção humana
+%     \item Alta flexibilidade operacional em terrenos acidentados
+% \end{itemize} & 
+% \begin{itemize}
+%     \item Arquitetura complexa e maior custo de desenvolvimento
+%     \item Algoritmos de controle e navegação mais sofisticados
+%     \item Maior peso e exigência energética
+% \end{itemize} \\ \hline
+% \end{tabular}%
+% }
+% \end{table}
+
+
+\section{Conclusão do Capítulo 2}\label{Conclusão do Capítulo}
+
+
+Como conclusão deste capítulo, verifica-se que, apesar dos avanços significativos em robôs escaladores, plataformas aéreas e híbridas para inspeção de linhas de transmissão, ainda existem importantes desafios na implementação prática de topologias mecânicas capazes de combinar estabilidade, repetibilidade e robustez estrutural em operações suspensas de inspeção de linhas de transmissão de energia. A necessidade de métodos padronizados de avaliação e de validação experimental dessas arquiteturas motiva o desenvolvimento de novas investigações focadas na topologia e na dinâmica de transposição de obstáculos da rede de alta tensão. A seguir, apresenta-se a proposta deste trabalho, que visa projetar, implementar e testar um protótipo de robô escalador simétrico, priorizando a análise detalhada de sua capacidade de locomoção, estabilidade e resistência mecânica em ambientes controlados.
+
+
+
+
+
+
+

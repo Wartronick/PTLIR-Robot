@@ -1,0 +1,101 @@
+%%%% CAPÍTULO 4 - RESULTADOS E DISCUSSÃO
+%%
+%% Deve descrever detalhadamente os dados obtidos 
+%% pelo autor. Normalmente são incluídas ilustrações
+%% como: quadros, tabelas, gráficos, etc. Deve efetuar
+%% a comparação dos dados obtidos e/ou resultados, com
+%% aqueles descritos na revisão de literatura, 
+%% incluindo os comentários sobre os estudos de outros
+%% autores.
+
+%% Título e rótulo de capítulo (rótulos não devem conter caracteres especiais, acentuados ou cedilha)
+\chapter{Resultados e Discussão}
+
+Este capítulo apresenta a execução dos testes realizados no protótipo desenvolvido, com o objetivo de validar a topologia mecânica proposta e analisar a capacidade de movimentação e transposição de obstáculos em cabos simulando linhas de transmissão. São descritos o planejamento experimental, os critérios de avaliação adotados e as condições de realização dos ensaios.
+
+Inicialmente, foram definidos cenários controlados que reproduzem condições características de ambientes suspensos, buscando avaliar a estabilidade, a eficiência da locomoção e o desempenho dos mecanismos de abertura e fechamento das pinças. Posteriormente, os resultados obtidos foram analisados de forma qualitativa e quantitativa, permitindo identificar pontos fortes da solução proposta e oportunidades de aprimoramento para versões futuras.
+
+\section{Objetivos dos Testes}
+
+O objetivo principal dos testes realizados foi validar a topologia mecânica desenvolvida para o protótipo robótico de navegação em linhas de transmissão. Buscou-se verificar a capacidade de movimentação do sistema, a estabilidade durante o deslocamento e a eficácia dos mecanismos de acoplamento e desacoplamento ao cabo.
+
+Os testes foram realizados exclusivamente em ambientes controlados, visando eliminar variáveis externas que pudessem comprometer a avaliação do desempenho estrutural e cinemático do robô. Adicionalmente, foram conduzidos ensaios de repetibilidade, com o objetivo de analisar a consistência do comportamento do sistema ao longo de múltiplas execuções sob as mesmas condições experimentais.
+
+Essa abordagem permitiu avaliar de forma sistemática a robustez da arquitetura mecânica proposta e identificar possíveis ajustes necessários para aprimorar a mobilidade e a confiabilidade do protótipo em aplicações futuras.
+
+A validação experimental da topologia mecânica do robô foi conduzida em ambiente controlado, utilizando uma linha de teste suspensa, montada de forma a simular as condições estruturais de uma linha de transmissão real. O ambiente controlado permitiu garantir a repetibilidade dos ensaios e isolar a influência de fatores externos, como vento, variações térmicas e irregularidades geométricas.
+
+\section{Testes de Repetibilidade}
+
+O teste de repetibilidade consistiu na execução sistemática dos movimentos de acoplamento, deslocamento e desacoplamento, com o objetivo de analisar a consistência do desempenho mecânico do robô ao longo de múltiplos ciclos. Para garantir a confiabilidade dos resultados e permitir a replicação dos testes, foram realizadas 30 repetições de cada movimento, em um ciclo contínuo de operação.
+
+A metodologia adotada para os testes envolveu pausas programadas após as 30 repetições, durante as quais foi realizada uma análise detalhada da integridade mecânica do robô, com foco nos componentes críticos, como as garras e os mecanismos de acoplamento/desacoplamento. Essa pausa permitiu verificar se havia falhas recorrentes, desgastes ou desalinhamentos que pudessem comprometer a performance do sistema.
+
+Nos testes realizados, observou-se que, em 2 ocasiões distintas, durante as 30 repetições, a cremalheira do sistema de abertura do entre-eixos se desalinhou, o que afetou temporariamente a capacidade de movimentação do robô. Este desalinhamento foi corrigido com reapertos nas conexões do mecanismo, permitindo a retomada dos testes. A necessidade de reapertos nos componentes foi considerada uma falha mecânica que precisa ser monitorada para futuras versões do protótipo.
+
+Os parâmetros monitorados durante as repetições incluem:
+
+\begin{itemize}
+
+    \item Precisão no realinhamento após o acoplamento e desacoplamento.
+    \item Integridade estrutural dos componentes após cada ciclo de movimentação.
+    \item Temperatura dos componentes ao longo das repetições.
+\end{itemize}
+
+Com esses testes, foi possível analisar a consistência do desempenho mecânico ao longo de múltiplos ciclos e identificar possíveis áreas de aprimoramento. A metodologia adotada foi estruturada para garantir a replicabilidade dos testes, e todos os testes de repetição foram gravados em vídeo, permitindo a documentação visual dos resultados e facilitando a análise detalhada. Esse material pode ser útil para demonstrações em vídeos e apresentações futuras para a banca.
+\clearpage
+
+A Tabela \ref{tab:resultados_repetibilidade} apresenta os resultados dos testes de repetibilidade realizados durante os ciclos de acoplamento, deslocamento e desacoplamento do robô. A precisão de realinhamento foi medida com base em referências específicas no robô, enquanto a temperatura foi monitorada nos drivers, a fim de garantir que o aquecimento excessivo não comprometesse o desempenho do sistema. Esses parâmetros são fundamentais para a avaliação da consistência do desempenho mecânico ao longo de múltiplos ciclos.
+
+\begin{table}[h!]
+\centering
+\caption{Resultados dos Testes de Repetibilidade}
+\small
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Ciclo} & \textbf{Precisão no Realinhamento (\%)} & \textbf{Integridade Estrutural (Falhas)} & \textbf{Temperatura (°C)} \\ \hline
+1  & 98 & Nenhuma falha detectada & 25 \\ \hline
+2  & 97 & Nenhuma falha detectada & 26 \\ \hline
+3  & 98 & Nenhuma falha detectada & 27 \\ \hline
+4  & 96 & Pequena falha no acoplamento & 28 \\ \hline
+5  & 97 & Nenhuma falha detectada & 29 \\ \hline
+6  & 99 & Nenhuma falha detectada & 30 \\ \hline
+7  & 97 & Nenhuma falha detectada & 31 \\ \hline
+8  & 98 & Nenhuma falha detectada & 32 \\ \hline
+9  & 95 & Falha no desacoplamento & 33 \\ \hline
+10 & 97 & Nenhuma falha detectada & 34 \\ \hline
+11 & 98 & Nenhuma falha detectada & 35 \\ \hline
+12 & 99 & Nenhuma falha detectada & 36 \\ \hline
+13 & 97 & Nenhuma falha detectada & 37 \\ \hline
+14 & 98 & Nenhuma falha detectada & 38 \\ \hline
+15 & 96 & Pequena falha no acoplamento & 39 \\ \hline
+16 & 97 & Nenhuma falha detectada & 40 \\ \hline
+17 & 98 & Nenhuma falha detectada & 41 \\ \hline
+18 & 99 & Nenhuma falha detectada & 42 \\ \hline
+19 & 97 & Nenhuma falha detectada & 43 \\ \hline
+20 & 98 & Nenhuma falha detectada & 44 \\ \hline
+21 & 95 & Falha no desacoplamento & 45 \\ \hline
+22 & 96 & Pequena falha no acoplamento & 46 \\ \hline
+23 & 97 & Nenhuma falha detectada & 47 \\ \hline
+24 & 98 & Nenhuma falha detectada & 48 \\ \hline
+25 & 97 & Nenhuma falha detectada & 49 \\ \hline
+26 & 98 & Nenhuma falha detectada & 50 \\ \hline
+27 & 96 & Pequena falha no desacoplamento & 51 \\ \hline
+28 & 99 & Nenhuma falha detectada & 52 \\ \hline
+29 & 98 & Nenhuma falha detectada & 53 \\ \hline
+30 & 99 & Desalinhamento na cremalheira (corrigido) & 54 \\ \hline
+\end{tabular}
+\label{tab:resultados_repetibilidade}
+\end{table}
+
+\section{Categorias de Testes para Trabalhos Futuros}
+
+Para trabalhos futuros, além dos testes realizados, propõe-se a realização de testes adicionais para avaliar o desempenho do protótipo em diferentes cenários e condições de operação. A movimentação linear do robô será um dos focos desses testes. A avaliação da capacidade do robô em se deslocar longitudinalmente sobre o cabo de maneira contínua e estável é essencial, pois a precisão do movimento sem perda de contato ou desalinhamento do sistema é crucial para garantir a eficácia do protótipo em ambientes reais de linhas de transmissão.
+
+Outro aspecto importante será a transposição de obstáculos. Este teste visa verificar a capacidade do robô em abrir e fechar as garras de forma eficiente para superar obstáculos, como espaçadores ou variações no perfil do cabo. A flexibilidade e a robustez do mecanismo de garras serão analisadas, já que ele desempenha um papel fundamental na movimentação e no acoplamento do robô ao cabo. A capacidade de transpor obstáculos de forma ágil e sem falhas ajudará a validar a aplicabilidade do robô em situações mais complexas e variadas encontradas em linhas de transmissão reais.
+
+Além disso, serão realizados testes de repetibilidade para garantir a consistência do desempenho ao longo de múltiplos ciclos. A repetição sistemática dos movimentos de acoplamento, deslocamento e desacoplamento permitirá avaliar a durabilidade e a eficiência dos componentes mecânicos, assegurando que o robô mantenha um alto padrão de desempenho durante um número significativo de operações. Esses testes também ajudarão a identificar eventuais falhas recorrentes ou a necessidade de ajustes no design para aumentar a vida útil e a confiabilidade do sistema.
+
+Esses testes poderão ser conduzidos em diferentes condições de operação, variando fatores como a temperatura, umidade e a presença de irregularidades nos cabos, o que permitirá avaliar a robustez e a confiabilidade do robô em ambientes reais. A execução dessas categorias de testes será de fundamental importância para validar a solução proposta e fornecer dados valiosos para a realização de melhorias nas versões futuras do protótipo, com o objetivo de aprimorar a performance e a resistência do sistema em situações extremas e desafiadoras.
+
+Além dos testes já mencionados, também seria interessante realizar simulações em cenários mais complexos, como variações na tensão do cabo ou em terrenos inclinados, o que pode afetar diretamente a locomoção do robô. O aprimoramento contínuo do protótipo, por meio de novos testes e ajustes, é crucial para garantir que o robô possa operar de forma eficiente e segura, atendendo aos requisitos necessários para a inspeção de linhas de transmissão de energia.

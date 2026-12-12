@@ -1,0 +1,39 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.acn
+*.acr
+*.alg
+*.bcf
+*.run.xml
+
+# OS / Editor junk
+desktop.ini
+Thumbs.db
+.DS_Store
+*.lnk
+
+# SolidWorks temporary lock files
+~$*
+
+# Heavy media & archives (hosted on GitHub Releases)
+*.zip
+*.mp4
+*.mov
+*.MOV

@@ -1,0 +1,148 @@
+% Versão mínima - pequenas alterações para reduzir tempo de compilação no Overleaf
+% - coloca graphicx em modo draft (imagens não renderizadas)
+% - comenta geração de glossário/nomenclatura/índice temporariamente
+% - mantém a classe utfprct e a estrutura de includes original
+
+\PassOptionsToPackage{draft}{graphicx} % evita renderizar imagens pesadas durante edição
+
+%% UTFPRCT-TEX, v1.0.5 wmeira on 2021/02/06
+%% (comentários originais mantidos)
+\documentclass[%% Opções
+  12pt,
+  a4paper,
+  oneside,
+  sumario = abnt-6027-2012,
+  chapter = TITLE,
+  section = TITLE,
+  pretextualoneside,
+  fontetimes,
+  semrecuonosumario,
+  usemakeindex,
+  legendascentralizadas,
+  english,
+  brazil
+]{utfprct}
+
+\pdfinclusionerrorlevel=-1
+\hbadness=5000
+\vbadness=1000
+
+%% Pacotes adicionais (mantidos como no original)
+\usepackage{bigdelim, booktabs, colortbl, longtable, multirow}
+\usepackage{amssymb, amstext, amsthm, icomma}
+\usepackage{pifont, textcomp, wasysym}
+\usepackage{microtype}
+
+% --- INÍCIO DA CORREÇÃO (pequena) ---
+\usepackage{geometry}
+\geometry{footskip=38pt}
+
+% A linha abaixo foi comentada para resolver o aviso do "nameref" (mantive comentada)
+%\usepackage{nameref}
+% --- FIM DA CORREÇÃO ---
+
+%% Comandos personalizados (mantidos)
+\newcommand{\cpp}{\texttt{C$++$}}
+\newcommand{\latex}{\LaTeX}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\bsym}[1]{\boldsymbol{#1}}
+\newcommand{\mr}[1]{\mathrm{#1}}
+\newcommand{\der}{\mr{d}}
+\newcommand{\deri}[2]{\frac{\der#1}{\der#2}}
+\newcommand{\derip}[2]{\frac{\partial#1}{\partial#2}}
+\newcommand{\pare}[1]{\left(#1\right)}
+\newcommand{\colc}[1]{\left[#1\right]}
+\newcommand{\chav}[1]{\left\lbrace#1\right\rbrace}
+\newcommand{\sen}{\operatorname{sen}}
+\newcommand{\senh}{\operatorname{senh}}
+\newcommand{\tg}{\operatorname{tg}}
+\newcommand{\tgh}{\operatorname{tgh}}
+\ifthenelse{\equal{\languagename}{english}}{%
+  \newcommand{\nomeequacao}{Equation}%
+  \newcommand{\nomeequacoes}{Equations}%
+}{%
+  \newcommand{\nomeequacao}{Equação}%
+  \newcommand{\nomeequacoes}{Equações}%
+}%
+\newcommand{\seqref}[1]{\nomeequacao~\eqref{#1}}
+\newcommand{\meqref}[1]{\nomeequacoes~\eqref{#1}}
+\newcommand{\citep}[1]{\cite{#1}}
+\newcommand{\citet}[1]{\citeonline{#1}}
+\newcommand{\citepa}[1]{(\citeauthor{#1})}
+\newcommand{\citeta}[1]{\citeauthoronline{#1}}
+\newcommand{\citepy}[1]{(\citeyear{#1})}
+\newcommand{\citety}[1]{\citeyear{#1}}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+%% Dados do documento (mantido)
+\input{./utfprct-dados}
+
+%% Ferramenta para criação de índices
+% \makeindex %% comentado temporariamente para reduzir passagens de compilação
+
+%% Ferramenta para criação de glossários
+% \makeglossaries %% comentado temporariamente
+
+%% Ferramenta para criação de nomenclaturas
+% \makenomenclature %% comentado temporariamente
+
+%% Entradas de listas/glossários (mantidas como comentários originais)
+%%\include{./PreTexto/entradas-acronimos}
+%%\include{./PosTexto/entradas-glossario}
+
+%% ---------------------------
+%% Se quiser compilar apenas um capítulo para testar:
+%% descomente a linha abaixo e coloque o arquivo desejado
+%% (muito útil para diminuir tempo de compilação)
+% \includeonly{./Capitulo1/capitulo1}
+%% ---------------------------
+
+\begin{document}
+
+\pretextual
+
+\incluircapa
+\Licenca{CC-BY}
+\incluirfolhaderosto
+
+\include{./PreTexto/errata}
+\include{./PreTexto/dedicatoria}
+\include{./PreTexto/agradecimentos}
+\include{./PreTexto/epigrafe}
+\include{./PreTexto/resumo}
+\include{./PreTexto/abstract}
+
+\incluirsumario
+
+\textual
+
+%\include{./Capitulo1/capitulo1}
+%\include{./Capitulo2/capitulo2}
+%\include{./Capitulo3/capitulo3}
+\include{./Capitulo4/capitulo4}
+\include{./Capitulo5/capitulo5}
+
+\postextual
+
+%% Mantive apenas o arquivo de referências "principal" para reduzir I/O
+\arquivosdereferencias{
+  ./PosTexto/referencias
+}
+
+% Glossário (comentado temporariamente para acelerar)
+% \incluirglossario
+
+% Anexos (se precisar reabilite)
+\begin{arquivosdeanexos}
+  \partanexos
+  \include{./PosTexto/anexoa}
+  \include{./PosTexto/anexob}
+\end{arquivosdeanexos}
+
+% Índice (comentado temporariamente)
+% \incluirindice
+
+\end{document}
